@@ -1,6 +1,6 @@
 // Offline support for the workshop app.
 // When you change index.html, raise this version number so phones get the update.
-const VERSION = 'workshop-v2';
+const VERSION = 'workshop-v5';
 const CORE = [
   './',
   './index.html',

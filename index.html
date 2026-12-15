@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3a2b61">
 <title>ورشة أبناء المغربي للحدادة العامة</title>
@@ -15,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--nv:#3a2b61;--or:#5a46a0;--acc:light-dark(#5a46a0,#a996f0);--bg:light-dark(#f3f1f8,#0f0c1b);--card:light-dark(#fff,#1b1730);--ink:light-dark(#1d1a28,#ece9f5);--mut:light-dark(#77728a,#a39eb5);--line:light-dark(#e8e5f0,#2d2843);--red:light-dark(#c93636,#ff7676);--grn:light-dark(#178a43,#4fd486);--yel:light-dark(#f6f1ff,#241d3d);--soft:light-dark(#f1eef9,#251f3d);--orsoft:light-dark(#eeeaf8,#2a2245);--tw:light-dark(#45348a,#c4b8f5);--ht:#fff;--hb:rgba(255,255,255,.14);--hero:var(--nv)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--nv:#3a2b61;--or:#5a46a0;--acc:light-dark(#5a46a0,#a996f0);--bg:light-dark(#f3f1f8,#0f0c1b);--card:light-dark(#fff,#1b1730);--ink:light-dark(#1d1a28,#ece9f5);--mut:light-dark(#77728a,#a39eb5);--line:light-dark(#e8e5f0,#2d2843);--red:light-dark(#c93636,#ff7676);--grn:light-dark(#178a43,#4fd486);--yel:light-dark(#f6f1ff,#241d3d);--soft:light-dark(#f1eef9,#251f3d);--orsoft:light-dark(#eeeaf8,#2a2245);--tw:light-dark(#45348a,#c4b8f5);--ht:#fff;--hb:rgba(255,255,255,.14);--hero:var(--nv)}
+:root,:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -44,7 +45,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 
 <style>
 main{padding-top:14px}
-.card{background:var(--card);border:1px solid light-dark(transparent,var(--line));border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(40,25,90,.05),0 6px 18px rgba(40,25,90,.05)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 .btn{border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
@@ -62,25 +63,25 @@ textarea{min-height:80px;resize:vertical}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
 .err{color:var(--red);font-size:13px;margin-top:4px;min-height:0}
 .search{position:relative;margin-bottom:10px}
-.search input{padding-inline-start:40px;background:var(--card);border-color:light-dark(#e3dff0,var(--line))}
+.search input{padding-inline-start:40px;background:var(--card);border-color:var(--line)}
 .search svg{position:absolute;inset-inline-start:12px;top:13px;color:var(--mut)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
-.chip{flex:none;border:1px solid light-dark(#e3dff0,var(--line));background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--or);color:#fff;border-color:var(--or)}
 .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}
 .tag.debt{background:light-dark(#fde5e5,#3b1717);color:var(--red)}
 .tag.paid{background:light-dark(#dff5e7,#123222);color:var(--grn)}
 .tag.w{background:var(--orsoft);color:var(--tw)}
-.tag.r{background:light-dark(#e1e8ff,#1d2a5c);color:light-dark(#2643b8,#9fb3ff)}
+.tag.r{background:light-dark(#e6eafb,#1d2a5c);color:light-dark(#3346a8,#9fb3ff)}
 .tag.d{background:light-dark(#dff5e7,#123222);color:var(--grn)}
 .mut{color:var(--mut);font-size:13.5px}
-.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:10px 6px;margin-top:10px;text-align:center}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:12px;padding:10px 6px;margin-top:10px;text-align:center}
 .money small{display:block;color:var(--mut);font-size:13px}
 .money b{font-size:19px;font-weight:800}
-.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:9px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:9px}
 .prog i{display:block;height:100%;background:var(--acc);border-radius:9px}
 .jc{cursor:pointer}
-.jc h3{font-size:19px;font-weight:800;line-height:1.25}
+.jc h3{font-size:17px;font-weight:800;line-height:1.3}
 .jtop{display:flex;gap:12px;align-items:flex-start}
 .jsub{color:var(--mut);font-size:13.5px;margin-top:3px}
 .amt{text-align:end;flex:none}
@@ -99,7 +100,7 @@ textarea{min-height:80px;resize:vertical}
 .det{margin:6px 0 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .red{color:var(--red)}.grn{color:var(--grn)}.or{color:var(--acc)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.kpi{background:var(--card);border:1px solid light-dark(transparent,var(--line));border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(40,25,90,.05)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
 .kpi small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
 .kpi b{font-size:18px;font-weight:800;display:block;margin-top:3px}
 .hero{background:var(--hero);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
@@ -251,20 +252,20 @@ let D;
 let saveT;
 let META,curId=null;
 const THEMES=[
- {id:'violet',n:'بنفسجي هادئ',nv:'#3a2b61',or:'#5a46a0',acc:['#5a46a0','#a996f0'],bg:['#f3f1f8','#0f0c1b'],soft:['#f1eef9','#251f3d'],tw:['#45348a','#c4b8f5']},
- {id:'teal',n:'أخضر مزرق',nv:'#0f4c47',or:'#0f766e',acc:['#0f766e','#5fd3c4'],bg:['#f2f6f5','#0b1413'],soft:['#e6f2f0','#16302c'],tw:['#0b5a53','#8fe0d5']},
- {id:'white',n:'أبيض وزمردي',nv:['#ffffff','#14201b'],ht:['#1b2420','#e9f2ee'],hb:['#e8f3ee','#203a2f'],hl:['#e3e8e5','#26332d'],hero:'#047857',or:'#047857',acc:['#047857','#4fd1a0'],bg:['#f4f6f5','#0c1311'],soft:['#e4f3ec','#15291f'],tw:['#03603f','#8ee6c0']},
- {id:'steel',n:'رمادي فولاذي ونحاسي',nv:'#3d4852',or:'#b0452e',acc:['#b0452e','#ff9b80'],bg:['#f3f3f2','#111315'],soft:['#f5e7e2','#2e1d18'],tw:['#8c3522','#ffb4a0']},
- {id:'wine',n:'خمري',nv:'#5a1a27',or:'#8c2b3d',acc:['#8c2b3d','#f08aa0'],bg:['#f7f4f3','#140d0f'],soft:['#f5e8eb','#2e1a20'],tw:['#6e1f2e','#f5aabb']},
- {id:'olive',n:'زيتوني ورملي',nv:'#38503a',or:'#55702f',acc:['#55702f','#a9cf7a'],bg:['#f6f5ef','#10130d'],soft:['#ecf0e1','#222b18'],tw:['#3f5622','#c2e09b']},
- {id:'navy',n:'الأصلي: كحلي وبرتقالي',nv:'#13235b',or:'#ea7a12',acc:['#c76308','#ffad5c'],bg:['#f2f3f7','#0a0f21'],soft:['#fdebd8','#3b2510'],tw:['#a24f00','#ffb366']}];
+ {id:'violet',n:'بنفسجي هادئ',nv:'#3a2b61',or:'#5a46a0',acc:['#5a46a0','#a996f0'],bg:['#f5f4f9','#0f0c1b'],soft:['#eeeaf8','#251f3d'],tw:['#45348a','#c4b8f5'],ink:['#1d1a28','#ece9f5'],mut:['#6b6779','#a39eb5'],line:['#e5e2ee','#2d2843']},
+ {id:'teal',n:'أخضر مزرق هادئ',nv:'#0f4c47',or:'#0f766e',acc:['#0f766e','#5fd3c4'],bg:['#f2f6f5','#0b1413'],soft:['#e3f1ee','#16302c'],tw:['#0b5a53','#8fe0d5'],ink:['#16231f','#e6f0ee'],mut:['#62716c','#9db0aa'],line:['#e0e8e5','#22332f']},
+ {id:'white',n:'أبيض وزمردي',nv:['#ffffff','#14201b'],ht:['#1b2420','#e9f2ee'],hb:['#e4f3ec','#203a2f'],hl:['#e3e8e5','#26332d'],hero:'#047857',or:'#047857',acc:['#047857','#4fd1a0'],bg:['#f4f6f5','#0c1311'],soft:['#e4f3ec','#15291f'],tw:['#03603f','#8ee6c0'],ink:['#18201c','#e8efec'],mut:['#66706b','#9fada7'],line:['#e3e8e5','#24312b']},
+ {id:'steel',n:'رمادي فولاذي ونحاسي',nv:'#3d4852',or:'#b0452e',acc:['#b0452e','#ff9b80'],bg:['#f3f3f2','#111315'],soft:['#f5e7e2','#2e1d18'],tw:['#8c3522','#ffb4a0'],ink:['#1e2226','#eceef0'],mut:['#6a7077','#a3a9b0'],line:['#e4e4e2','#2a2e33']},
+ {id:'wine',n:'خمري ورمادي دافئ',nv:'#5a1a27',or:'#8c2b3d',acc:['#8c2b3d','#f08aa0'],bg:['#f7f4f3','#140d0f'],soft:['#f5e8eb','#2e1a20'],tw:['#6e1f2e','#f5aabb'],ink:['#231a1c','#f1e9eb'],mut:['#736769','#b3a5a8'],line:['#eae3e2','#33262a']},
+ {id:'olive',n:'زيتوني ورملي',nv:'#38503a',or:'#55702f',acc:['#55702f','#a9cf7a'],bg:['#f6f5ef','#10130d'],soft:['#ecf0e1','#222b18'],tw:['#3f5622','#c2e09b'],ink:['#1d2219','#ebeee6'],mut:['#6b7062','#a7ad9c'],line:['#e6e4da','#2b3024']}];
 const thm=id=>THEMES.find(t=>t.id===id)||THEMES[0];
 const ld=v=>Array.isArray(v)?`light-dark(${v[0]},${v[1]})`:v;
 const solid=v=>Array.isArray(v)?v[0]:v;
+function applyMode(m){m=m==='dark'?'dark':'light';document.documentElement.style.colorScheme=m;const c=document.querySelector('meta[name=color-scheme]');if(c)c.content=m}
 function applyTheme(id){const t=thm(id),r=document.documentElement.style;
  const set=(k,v)=>v===undefined?r.removeProperty(k):r.setProperty(k,ld(v));
  set('--nv',t.nv);set('--or',t.or);set('--acc',t.acc);set('--bg',t.bg);set('--soft',t.soft);set('--orsoft',t.soft);set('--yel',t.soft);set('--tw',t.tw);
- set('--ht',t.ht);set('--hb',t.hb);set('--hl',t.hl);set('--hero',t.hero);
+ set('--ink',t.ink);set('--mut',t.mut);set('--line',t.line);set('--ht',t.ht);set('--hb',t.hb);set('--hl',t.hl);set('--hero',t.hero);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=solid(t.nv);}
 function themeCard(t,on){const hb=solid(t.nv),ht=t.ht?solid(t.ht):'#fff';
  return `<button type="button" class="tho ${on?'on':''}" data-act="setTheme" data-v="${t.id}" aria-pressed="${on}"><div class="tp" style="background:${hb};color:${ht};${t.hl?'border-bottom:1px solid '+solid(t.hl):''}"><i></i></div>
@@ -357,11 +358,12 @@ function closeAll(){stack=[];drawSheet()}
 /* ---------- JOBS ---------- */
 function jobCard(j){
  const p=paid(j),r=rem(j),pct=num(j.total)?Math.min(100,p/num(j.total)*100):0;
- const d=pd(j.date);
  return `<div class="card jc" data-act="openJob" data-id="${j.id}" role="button" tabindex="0">
-  <div class="jtop"><div class="sp"><h3>${esc(j.customer)}</h3><div class="jsub">${esc(j.type)} · ${d.getDate()} ${MONTHS[d.getMonth()]}</div></div>
-  <div class="amt">${r?`<b class="red">${fm(r)}</b><small>متبقي من ${fm(num(j.total))}</small>`:`<b class="grn">خالص</b><small>${fm(num(j.total))} د.ل</small>`}</div></div>
-  <div class="jfoot"><span class="st ${j.status}">${STATUS[j.status]}</span><div class="prog"><i style="width:${pct}%"></i></div></div></div>`;
+  <div class="row"><h3 class="sp">${esc(j.customer)}</h3><span class="tag ${j.status}">${STATUS[j.status]}</span></div>
+  <div class="row mut" style="margin-top:4px;gap:6px"><span class="tag" style="background:var(--bg);color:var(--mut)">${esc(j.type)}</span><span>${nice(j.date)}</span></div>
+  ${j.details?'<p class="det">'+esc(j.details)+'</p>':''}
+  <div class="money"><div><small>الإجمالي</small><b>${fm(num(j.total))}</b></div><div><small>المدفوع</small><b class="grn">${fm(p)}</b></div><div><small>المتبقي</small><b class="${r?'red':'grn'}">${fm(r)}</b></div></div>
+  <div class="prog"><i style="width:${pct}%"></i></div></div>`;
 }
 function vJobs(){
  const t=today();
@@ -371,13 +373,13 @@ function vJobs(){
  let list=D.jobs.filter(j=>!q||[j.customer,j.type,j.details,j.phone].join(' ').toLowerCase().includes(q));
  if(st.f==='debt')list=list.filter(j=>rem(j)>0);else if(st.f!=='all')list=list.filter(j=>j.status===st.f);
  list.sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
- const f=[['all','الكل',D.jobs.length],['w','قيد التنفيذ',D.jobs.filter(j=>j.status==='w').length],['r','جاهز',D.jobs.filter(j=>j.status==='r').length],['d','تم التسليم',D.jobs.filter(j=>j.status==='d').length],['debt','عليه دين',D.jobs.filter(j=>rem(j)>0).length]];
+ const f=[['all','الكل',D.jobs.length],['w','قيد التنفيذ',D.jobs.filter(j=>j.status==='w').length],['r','جاهز للتسليم',D.jobs.filter(j=>j.status==='r').length],['d','تم التسليم',D.jobs.filter(j=>j.status==='d').length],['debt','عليه دين',D.jobs.filter(j=>rem(j)>0).length]];
  $('#view').innerHTML=`
  ${D.sample?'<p class="note">بيانات تجريبية للعرض فقط — يمكن مسحها من الإعدادات.</p>':''}
- <div class="sumb"><div><small>المقبوض اليوم</small><b>${fm(todayIn)}</b> <small style="display:inline">د.ل</small></div><div><small>ديون مستحقة</small><b>${fm(totalDebt())}</b> <small style="display:inline">د.ل</small></div></div>
- <button class="btn pri full" data-act="newJob" style="margin-bottom:14px;min-height:54px;font-size:17px;border-radius:16px">+ عمل جديد</button>
- <div class="search">${icon.search}<input id="q" type="search" placeholder="ابحث عن زبون أو عمل" value="${esc(st.q)}"></div>
- <div class="chips">${f.map(([k,l,c])=>`<button class="chip ${st.f===k?'on':''}" data-act="filter" data-v="${k}">${l}<span class="c">${c}</span></button>`).join('')}</div>
+ <div class="kpis"><div class="kpi"><small>المقبوض اليوم</small><b class="grn">${fm(todayIn)}</b></div><div class="kpi"><small>أعمال جارية</small><b>${active}</b></div><div class="kpi"><small>إجمالي الديون</small><b class="red">${fm(totalDebt())}</b></div></div>
+ <button class="btn pri full" data-act="newJob" style="margin-bottom:10px;min-height:52px;font-size:16px;border-radius:13px;font-weight:800">+ إضافة عمل / فاتورة جديدة</button>
+ <div class="search">${icon.search}<input id="q" type="search" placeholder="ابحث باسم الزبون، نوع العمل أو الهاتف" value="${esc(st.q)}"></div>
+ <div class="chips">${f.map(([k,l])=>`<button class="chip ${st.f===k?'on':''}" data-act="filter" data-v="${k}">${l}</button>`).join('')}</div>
  <div id="list">${list.map(jobCard).join('')||'<div class="empty">لا توجد أعمال مطابقة</div>'}</div>`;
 }
 
@@ -608,9 +610,10 @@ function vDebts(){
  <div class="hero"><small>إجمالي الديون المستحقة للورشة</small><div class="big">${dn(totalDebt())}</div><small>${all.length} زبون عليهم دين</small></div>
  <div class="search">${icon.search}<input id="dq" type="search" placeholder="ابحث في الديون باسم الزبون" value="${esc(st.dq)}"></div>
  ${list.map(j=>{const p=paid(j),pct=Math.min(100,p/num(j.total)*100);const days=Math.round((pd(today())-pd(j.date))/864e5);
-  return `<div class="card jc"><div class="jtop" data-act="openJob" data-id="${j.id}" style="cursor:pointer"><div class="sp"><h3>${esc(j.customer)}</h3><div class="jsub">${esc(j.type)} · منذ ${days} يوم</div></div>
-  <div class="amt"><b class="red">${fm(rem(j))}</b><small>من ${fm(num(j.total))} د.ل</small></div></div>
-  <div class="prog" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+  return `<div class="card jc"><div class="row" data-act="openJob" data-id="${j.id}" style="cursor:pointer"><h3 class="sp">${esc(j.customer)}</h3><span class="tag debt">عليه دين</span></div>
+  <div class="row mut" style="margin-top:4px;gap:6px"><span class="tag" style="background:var(--bg);color:var(--mut)">${esc(j.type)}</span><span>${nice(j.date)}</span><span>منذ ${days} يوم</span></div>
+  <div class="money"><div><small>الإجمالي</small><b>${fm(num(j.total))}</b></div><div><small>المدفوع</small><b class="grn">${fm(p)}</b></div><div><small>المتبقي</small><b class="red">${fm(rem(j))}</b></div></div>
+  <div class="prog"><i style="width:${pct}%"></i></div>
   <div class="g2" style="margin-top:10px"><button class="btn grn" data-act="payDebt" data-id="${j.id}">+ تسديد دفعة</button>
   ${j.phone?`<a class="btn" target="_blank" rel="noopener" href="${waLink(j.phone,`السلام عليكم ${j.customer}،\nنذكركم بالمبلغ المتبقي لدى ${D.settings.name}: ${dn(rem(j))}\nعن: ${j.type}\nشكراً لكم`)}">${icon.wa} تذكير</a>`:`<button class="btn" data-act="openJob" data-id="${j.id}">التفاصيل</button>`}</div></div>`}).join('')||'<div class="empty">لا توجد ديون'+(q?' مطابقة':' — كل الزبائن مسددون')+'</div>'}`;
 }
@@ -707,6 +710,10 @@ function vMore(){
   <label for="ss">وصف قصير</label><input id="ss" data-set="sub" value="${esc(s.sub)}">
   <button class="btn full" style="margin-top:12px" data-act="switchBiz">التبديل إلى نشاط آخر</button></div>
 
+ <div class="card"><div class="sec">وضع العرض</div>
+  <div class="g2"><button type="button" class="btn ${META.mode!=='dark'?'pri':''}" data-act="setMode" data-v="light" aria-pressed="${META.mode!=='dark'}">☀ فاتح</button><button type="button" class="btn ${META.mode==='dark'?'pri':''}" data-act="setMode" data-v="dark" aria-pressed="${META.mode==='dark'}">☾ داكن</button></div>
+  <p class="note" style="margin:8px 0 0">الوضع الفاتح هو الافتراضي. يطبق على كل الأنشطة.</p></div>
+
  <div class="card"><div class="sec">ألوان التطبيق</div>
   <p class="mut" style="margin-top:-6px">اختر الألوان لهذا النشاط. يمكن أن يكون لكل نشاط لونه ليسهل التمييز بينها.</p>
   <div class="thg">${THEMES.map(t=>themeCard(t,(s.theme||'violet')===t.id)).join('')}</div></div>
@@ -755,6 +762,7 @@ document.addEventListener('click',async e=>{
  switch(a){
   case'tab':go(v);break;
   case'switchBiz':showPicker();break;
+  case'setMode':META.mode=v;metaSave();applyMode(v);render();toast(v==='dark'?'تم تفعيل الوضع الداكن':'تم تفعيل الوضع الفاتح');break;
   case'setTheme':{D.settings.theme=v;save();const b=META.biz.find(b=>b.id===curId);if(b){b.theme=v;metaSave()}applyTheme(v);render();toast('تم تغيير الألوان: '+thm(v).n);break}
   case'openBiz':openBiz(id);break;
   case'addBiz':bizDialog();break;
@@ -874,7 +882,7 @@ function bizDialog(){
   const id=uid();META.biz.push({id,name:old.settings?.name||'ورشة أبناء المغربي للحدادة العامة',sub:old.settings?.sub||'',created:Date.now()});
   await dbPut('kv','biz:'+id,old);await metaSave();
  }
- D=defaults();showPicker(true);
+ applyMode(META.mode);D=defaults();showPicker(true);
 })();
 }
 </script>
