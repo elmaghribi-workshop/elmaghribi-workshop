@@ -1,6 +1,6 @@
 // Offline support for the workshop app.
 // When you change index.html, raise this version number so phones get the update.
-const VERSION = 'workshop-v6';
+const VERSION = 'workshop-v12';
 const CORE = [
   './',
   './index.html',
@@ -11,51 +11,60 @@ const CORE = [
   './icons/apple-touch-icon.png',
   './icons/favicon.png'
 ];
-// Outside files worth keeping offline: the Arabic font and the on-phone receipt reader.
-const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
+// Outside files worth keeping offline: the on-phone receipt reader (Tesseract) and its language files.
+const CDN = ['cdn.jsdelivr.net', 'unpkg.com', 'tessdata.projectnaptha.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache:'reload' skips the browser's HTTP cache so the new version is really fetched
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== VERSION + '-cdn').map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'workshop-cdn').map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
+const putIfOk = (cacheName, key, res) => {
+  if (res && (res.ok || res.type === 'opaque')) {
+    const copy = res.clone();
+    caches.open(cacheName).then(c => c.put(key, copy));
+  }
+  return res;
+};
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;            // Gemini requests (POST) always go to the internet
   const url = new URL(req.url);
 
-  // The app page: try the internet first (to get updates), fall back to the saved copy offline.
+  // The app page: open the saved copy instantly (fast on weak internet), refresh it in the background.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(VERSION).then(c => c.put('./index.html', copy));
-        return res;
-      }).catch(() => caches.match('./index.html'))
+      caches.match('./index.html').then(hit => {
+        const net = fetch(req).then(res => putIfOk(VERSION, './index.html', res)).catch(() => hit);
+        if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+        return net;
+      })
     );
     return;
   }
 
   // App files (icons, manifest): saved copy first.
   if (url.origin === location.origin) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(VERSION).then(c => c.put(req, copy));
-      return res;
-    })));
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => putIfOk(VERSION, req, res))));
     return;
   }
 
-  // Font and receipt reader: saved copy first, refreshed in the background.
+  // Receipt reader and language files: saved copy first, refreshed in the background.
   if (CDN.includes(url.hostname)) {
-    e.respondWith(caches.open(VERSION + '-cdn').then(c => c.match(req).then(hit => {
+    e.respondWith(caches.open('workshop-cdn').then(c => c.match(req).then(hit => {
       const net = fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
       return hit || net;
     })));
