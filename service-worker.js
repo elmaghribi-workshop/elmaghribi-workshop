@@ -1,6 +1,6 @@
 // Offline support for the workshop app.
 // When you change index.html, raise this version number so phones get the update.
-const VERSION = 'workshop-v18';
+const VERSION = 'workshop-v21';
 const CDN_CACHE = 'workshop-cdn';
 const CORE = ['./index.html', './', './manifest.json'];
 const ICONS = ['./icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];

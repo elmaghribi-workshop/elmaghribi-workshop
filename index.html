@@ -523,12 +523,58 @@ textarea{line-height:1.75}
 /* two buttons side by side: keep each label on one line */
 .g2 .btn,.acts2 .btn{padding:6px 10px;font-size:14.5px;gap:6px}
 .g2 .btn svg,.acts2 .btn svg{width:18px;height:18px}
+
+/* ---- manager lock: PIN keypad, pattern, on/off switches ---- */
+.pdots{display:flex;justify-content:center;gap:14px;margin:18px 0 6px;direction:ltr}
+.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);display:block;transition:background .15s}
+.pdots i.on{background:var(--acc)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:14px 22px;margin:14px 0 4px;direction:ltr}
+.pkey{width:72px;height:72px;border-radius:50%;border:0;background:var(--soft2);color:var(--ink);font-size:26px;font-weight:500;cursor:pointer;font-family:inherit}
+.pkey:active{background:var(--soft);color:var(--acc)}
+.ptn{position:relative;width:min(276px,78vw);aspect-ratio:1;margin:18px auto 6px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+.ptn i{width:22px;height:22px;border-radius:50%;background:light-dark(#c8cedb,#3d4452);place-self:center;position:relative;z-index:1;transition:transform .12s,background .12s}
+.ptn i.on{background:var(--acc);transform:scale(1.25);box-shadow:0 0 0 10px var(--soft)}
+.ptn svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ptn line{stroke:var(--acc);stroke-width:6;stroke-linecap:round;opacity:.65}.ptn line.tl{opacity:.35}
+.tgl{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0;padding:13px 2px;border-top:1px solid var(--line);font-weight:500;font-size:15px;line-height:1.55;cursor:pointer}
+.tgl:first-of-type{border-top:0}
+.swt{appearance:none;-webkit-appearance:none;flex:none;width:52px;min-height:0;height:30px;border-radius:999px;background:var(--line);border:0;padding:0;position:relative;cursor:pointer;transition:background .2s}
+.swt::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:inset-inline-start .2s}
+.swt:checked{background:var(--acc)}.swt:checked::after{inset-inline-start:25px}
+@keyframes shk{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.dlg.shk{animation:shk .35s}
+
+/* ---- v20 press feedback: slight shrink + soft ripple from the finger, like professional apps ---- */
+*{-webkit-tap-highlight-color:transparent}
+.btn,.rw,.chip,.qa i,.big4 button,.bn button svg,.pkey,.jc,.stc,.hero.hb,.sw button,.lay button,.x,.swb,.fab,.th,.li.tap,.bz,.tgl,.linkb,.rad label,.thx{transition:transform .14s cubic-bezier(.2,.8,.3,1),background-color .15s,box-shadow .15s,filter .15s}
+.btn:active,.chip:active,.pkey:active,.fab:active,.swb:active,.x:active,.thx:active,.rad label:active,.linkb:active{transform:scale(.96)}
+.btn:active{filter:brightness(.94)}
+.rw:active,.jc:active,.stc:active,.hero.hb:active,.th:active,.li.tap:active,.bz:active,.sw button:active,.lay button:active,.big4 button:active,.tgl:active{transform:scale(.985)}
+.qa button:active i{transform:scale(.9);box-shadow:0 1px 6px rgba(25,40,80,.08)}
+.bn button:active svg{transform:scale(.86)}
+.fab:active{box-shadow:0 4px 12px rgba(25,40,80,.2)}
+.rpl{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0);animation:rpl .6s cubic-bezier(.2,.7,.3,1) forwards;z-index:0}
+.btn.pri .rpl,.btn.nv .rpl,.btn.grn .rpl,.fab .rpl,.hero .rpl,.chip.on .rpl{background:#fff;opacity:.28}
+@keyframes rpl{65%{opacity:.14}to{transform:scale(1);opacity:0}}
+
+/* ---- v21 business badge, "saved in" line, move dialog ---- */
+html.mk .top,html.mk .shh{border-bottom:4px solid var(--bizc)}
+.logo.bzl{font-size:20px;font-weight:700;line-height:1}
+.wh{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin:4px 0 6px;font-size:14px;line-height:1.5}
+.wh b{font-weight:600}.whb{flex:none;width:26px;height:26px;border-radius:8px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.wh .linkb{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.mvb.sel{border:2px solid var(--acc)!important}.mvc{color:var(--acc);font-weight:700;font-size:18px;min-width:18px}
+.bdg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bdg button{aspect-ratio:1;border-radius:14px;border:2px solid transparent;font-weight:700;font-size:17px;cursor:pointer;font-family:inherit}
+.bdg button.on{border-color:currentColor}
+.tgl span{flex:1;min-width:0}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="logo"><svg width="32" height="32" viewBox="100 110 312 320" aria-hidden="true"><path d="M140 404 V230 A116 116 0 0 1 372 230 V404" fill="none" stroke="currentColor" stroke-width="24" stroke-linejoin="round"/><rect x="190" y="145" width="12" height="247" rx="4" fill="currentColor"/><rect x="220" y="130" width="12" height="262" rx="4" fill="currentColor"/><rect x="250" y="126" width="12" height="266" rx="4" fill="currentColor"/><rect x="280" y="130" width="12" height="262" rx="4" fill="currentColor"/><rect x="310" y="145" width="12" height="247" rx="4" fill="currentColor"/><rect x="140" y="292" width="232" height="14" fill="currentColor"/><rect x="118" y="392" width="276" height="26" rx="8" fill="currentColor"/><circle cx="256" cy="300" r="22" fill="var(--acc)" stroke="currentColor" stroke-width="10"/></svg></div>
   <div class="tt"><h1 id="shopName">ورشة أبناء المغربي للحدادة العامة</h1><p id="shopSub">نظام الأعمال، الديون، الأجور والمصروفات</p></div>
+  <button class="swb" id="lkb" data-act="lockNow" aria-label="قفل التطبيق" title="قفل" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></button>
   <button class="swb" data-act="switchBiz" aria-label="تبديل النشاط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></button>
 </div></header>
 
@@ -777,7 +823,7 @@ function closeTop(fromPop){if(!$('#viewer').hidden)hideViewer(fromPop);else if(!
 
 /* ---------- UI primitives ---------- */
 let toastT;
-function toast(m,undo){const t=$('#toast');t.innerHTML='<div><span>'+esc(m)+'</span>'+(undo?'<button type="button" class="ub">تراجع</button>':'')+'</div>';clearTimeout(toastT);
+function toast(m,undo){if(curId&&typeof mixOn==='function'&&mixOn('where')&&/^تم (حفظ|تسجيل|توزيع|تسديد)/.test(m)&&!/ في /.test(m))m+=' في '+D.settings.name;const t=$('#toast');t.innerHTML='<div><span>'+esc(m)+'</span>'+(undo?'<button type="button" class="ub">تراجع</button>':'')+'</div>';clearTimeout(toastT);
  if(undo)t.querySelector('.ub').onclick=()=>{undo();save(true);refresh();t.innerHTML='';toast('تم التراجع')};
  toastT=setTimeout(()=>t.innerHTML='',undo?6000:2300)}
 const refresh=()=>stack.length?drawSheet():render();
@@ -811,6 +857,9 @@ const st={q:'',f:'all',old:false,dq:'',em:'',eq:'',ec:'',stM:'day',stD:today(),s
 function go(t){tab=t;try{history.replaceState(history.state,'','#'+t)}catch(e){}render();window.scrollTo(0,0)}
 function render(){
  if(!curId)return;
+ applyMark();
+ {const b=$('#lkb');if(b)b.hidden=!(unlocked&&anyLock())}
+ if(tab!=='jobs'&&isLocked(tab))tab='jobs';
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
  const n=[...customers().values()].filter(c=>c.rem>0).length,c=$('#debtCnt');c.hidden=!n;c.textContent=n;
  $('#shopName').textContent=D.settings.name;$('#shopSub').textContent=D.settings.sub;document.title=D.settings.name;
@@ -902,7 +951,7 @@ const custOpts=()=>`<datalist id="custl">${[...customers().values()].map(c=>`<op
 function jobFields(j,isNew,px){
  j=j||{customer:'',phone:'',type:D.settings.types[0]||'أعمال أخرى',details:'',date:today(),due:'',status:'w',total:''};
  const types=D.settings.types.includes(j.type)?D.settings.types:[...D.settings.types,j.type];
- return `<div class="g2"><div><label for="${px}c" style="margin-top:0">اسم الزبون *</label><input id="${px}c" name="customer" value="${esc(j.customer)}" placeholder="مثال: محمد سالم" autocomplete="off" list="custl"><div class="err" data-e="c"></div></div>
+ return `${isNew?WH():''}<div class="g2"><div><label for="${px}c" style="margin-top:0">اسم الزبون *</label><input id="${px}c" name="customer" value="${esc(j.customer)}" placeholder="مثال: محمد سالم" autocomplete="off" list="custl"><div class="err" data-e="c"></div></div>
   <div><label for="${px}p" style="margin-top:0">رقم الهاتف</label><input id="${px}p" name="phone" value="${esc(j.phone)}" placeholder="09X-XXXXXXX" inputmode="tel" dir="ltr" style="text-align:right"><div class="err" data-e="p"></div></div></div>${custOpts()}
   <div class="g2"><div><label for="${px}t">نوع العمل</label><select id="${px}t" name="type">${types.map(t=>`<option ${t===j.type?'selected':''}>${esc(t)}</option>`).join('')}<option value="__new">+ نوع جديد…</option></select></div>
   <div><label for="${px}d">تاريخ العمل</label><input id="${px}d" type="date" name="date" value="${j.date}"></div></div>
@@ -934,7 +983,15 @@ function bindJF(f,j,isNew,done){
   if(!ok)return;
   const due=f.due.value||'';
   if(isNew){const d=f.date.value||today();const nj={id:uid(),no:++D.seq,customer:c,phone:ph,type,details:f.details.value.trim(),date:d,due,status:qt?'q':'w',total:tot,payments:dep>0?[{id:uid(),amount:dep,date:d,note:'عربون'}]:[],wages:[],receipts:[],photos:[],notes:'',created:Date.now()};
-   D.jobs.push(nj);D.sample=D.sample&&false;save(true);done(nj)}
+   const fin=()=>{D.jobs.push(nj);D.sample=D.sample&&false;save(true);done(nj)};
+   const o=mixOn('warn')?otherFor(c,ph):null;
+   if(!o){fin();return}
+   const ob=bizOf(o.id),obd=badgeOf(ob);
+   dialog(`<h3>هل تقصد النشاط الآخر؟</h3><p class="mut">الزبون «${esc(c)}» مسجل في <b>${esc(ob.name)}</b>، وأنت الآن في <b>${esc(D.settings.name)}</b>.</p>
+    <div style="display:grid;gap:10px;margin-top:16px"><button type="button" class="btn full" id="woOther" style="background:${obd.bg};color:${obd.fg}">احفظه في ${esc(ob.name)}</button><button type="button" class="btn full" id="woHere">لا، احفظه هنا في ${esc(D.settings.name)}</button></div>`,()=>false);
+   $('#woHere').onclick=()=>{closeDlg(false);fin()};
+   $('#woOther').onclick=async()=>{await addToBiz(o.id,'job',nj);closeDlg(false);loadOthers();setTimeout(()=>{back();toast('تم الحفظ في '+ob.name)},200)};
+  }
   else{Object.assign(j,{customer:c,phone:ph,type,details:f.details.value.trim(),date:f.date.value||j.date,due,total:tot});setStatus(j,f.status.value);if(j.status==='d'&&isD(f.doneDate.value))j.doneDate=f.doneDate.value;save(true);done(j)}
  });
 }
@@ -1006,7 +1063,7 @@ function jobDetail(id){
     <button class="btn full" style="margin-top:8px" data-act="addWage" data-id="${j.id}">+ أجرة عامل</button>`)}
   ${sect('ph',SIC.ph,'صور العمل والمقاسات',j.photos.length?j.photos.length+' صور':'صور المكان، المقاسات أو العمل بعد الانتهاء','',
    `${photos?`<div class="thumbs" style="margin-bottom:10px">${photos}</div>`:''}<div class="g2"><button class="btn" data-act="pick" data-k="ph" data-id="${j.id}" data-v="cam">${icon.cam} تصوير</button><button class="btn" data-act="pick" data-k="ph" data-id="${j.id}" data-v="gal">${icon.img} من المعرض</button></div>`)}
-  ${sect('pr',SIC.pr,'ربح هذا العمل',`السعر ${fm(tot)} − مواد ${fm(m)} − أجور ${fm(w)}`,`<span class="${pr>=0?'grn':'red'}">${fm(pr)}</span>`,
+  ${sect('pr',SIC.pr,'ربح هذا العمل',isLocked('profit')?'🔒 محمي بكلمة سر المدير':`السعر ${fm(tot)} − مواد ${fm(m)} − أجور ${fm(w)}`,isLocked('profit')?'':`<span class="${pr>=0?'grn':'red'}">${fm(pr)}</span>`,
    `<div class="bars"><div class="br"><span>سعر العمل</span><div class="tr"><i style="width:100%;background:var(--dark)"></i></div><b>${fm(tot)}</b></div>
     <div class="br"><span>تكلفة المواد</span><div class="tr"><i style="width:${tot?Math.min(100,m/tot*100):0}%"></i></div><b>${fm(m)}</b></div>
     <div class="br"><span>أجور العمال</span><div class="tr"><i style="width:${tot?Math.min(100,w/tot*100):0}%"></i></div><b>${fm(w)}</b></div></div>
@@ -1017,7 +1074,7 @@ function jobDetail(id){
   ${sect('more',SIC.more,'إدارة العمل','الحالة، تعديل البيانات، الاتصال أو الحذف','',
    `<label for="jst" style="margin-top:0">حالة العمل</label><select id="jst" data-act="status" data-id="${j.id}">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===j.status?'selected':''}>${v}</option>`).join('')}</select>
     ${j.phone?`<a class="btn full" style="margin-top:12px" href="tel:${esc(j.phone)}">اتصال بالزبون <span dir="ltr" style="font-weight:400">${esc(j.phone)}</span></a>`:''}
-    <div class="acts2"><button class="btn" data-act="editJob" data-id="${j.id}">${icon.edit} تعديل البيانات</button><button class="btn soft" data-act="delJob" data-id="${j.id}">${icon.trash} حذف العمل</button></div>`)}
+    ${mixOn('move')?`<button class="btn full" style="margin-top:12px" data-act="moveJob" data-id="${j.id}">⇄ نقل إلى نشاط آخر</button>`:''}<div class="acts2"><button class="btn" data-act="editJob" data-id="${j.id}">${icon.edit} تعديل البيانات</button><button class="btn soft" data-act="delJob" data-id="${j.id}">${icon.trash} حذف العمل</button></div>`)}
  </div>
  <button class="btn full" style="margin-bottom:12px;background:var(--card);box-shadow:var(--sh)" data-act="openCust" data-v="${esc(cKey(j.customer))}">صفحة الزبون — ${esc(j.customer)}${cj>1?' ('+cj+' أعمال)':''}</button>
  <p class="note" style="text-align:center">نصيحة: اضغط مطولاً على أي دفعة أو أجرة أو فاتورة أو صورة لتعديلها أو حذفها.</p>`};
@@ -1028,7 +1085,7 @@ new MutationObserver(()=>{if(document.querySelector('img[data-img]'))hydrateImgs
 
 function payDialog(j,after,x){
  const max=r3(rem(j)+(x?num(x.amount):0));
- dialog(`<h3>${x?'تعديل الدفعة':'تسديد دفعة'} — ${esc(j.customer)}</h3><p class="mut">المتبقي عليه: <b class="red">${dn(rem(j))}</b></p>
+ dialog(`<h3>${x?'تعديل الدفعة':'تسديد دفعة'} — ${esc(j.customer)}</h3>${WH()}<p class="mut">المتبقي عليه: <b class="red">${dn(rem(j))}</b></p>
   <label for="pa">المبلغ (د.ل)</label><input id="pa" name="a" inputmode="decimal" placeholder="0" value="${x?esc(x.amount):''}"><div class="err" id="pe"></div>
   <div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-act="fillRem" data-v="${max}">${x?'كامل المبلغ الممكن':'تسديد كامل المتبقي'} (${fm(max)})</button></div>
   <div class="g2"><div><label for="pdd">التاريخ</label><input id="pdd" type="date" name="d" value="${x?x.date:today()}"></div><div><label for="pn">ملاحظة</label><input id="pn" name="n" placeholder="اختياري" value="${x?esc(x.note):''}"></div></div>
@@ -1040,7 +1097,7 @@ function payDialog(j,after,x){
 const workerChips=()=>{const ws=allWorkers();return ws.length?`<div class="chips" style="margin-top:8px;flex-wrap:wrap">${ws.map(w=>`<button type="button" class="chip" data-act="pickW" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''};
 function wageDialog(j,x){
  const pdDef=x?x.paid:META.wPaid===true;
- dialog(`<h3>${x?'تعديل أجرة':'أجرة عامل'} — ${esc(j.customer)}</h3><p class="mut">المبلغ الذي سيأخذه العامل على هذا العمل. يظهر في إحصائيات اليوم والأسبوع والشهر.</p>
+ dialog(`<h3>${x?'تعديل أجرة':'أجرة عامل'} — ${esc(j.customer)}</h3>${WH()}<p class="mut">المبلغ الذي سيأخذه العامل على هذا العمل. يظهر في إحصائيات اليوم والأسبوع والشهر.</p>
   <label for="ww">اسم العامل</label><input id="ww" name="w" list="wl" placeholder="اختر أو اكتب اسم العامل" autocomplete="off" value="${x?esc(x.worker):''}"><datalist id="wl">${allWorkers().map(w=>`<option value="${esc(w)}">`).join('')}</datalist>
   ${workerChips()}<div class="err" id="we1"></div>
   <div class="g2"><div><label for="wa">المبلغ (د.ل)</label><input id="wa" name="a" inputmode="decimal" placeholder="0" value="${x?esc(x.amount):''}"><div class="err" id="we2"></div></div><div><label for="wd">التاريخ</label><input id="wd" type="date" name="d" value="${x?x.date:today()}"></div></div>
@@ -1480,7 +1537,7 @@ function custView(k){
 function custPayDialog(k){const c=customers().get(k);if(!c||!c.rem)return;
  const dj=c.jobs.filter(j=>rem(j)>0).sort((a,b)=>a.date.localeCompare(b.date));
  if(dj.length===1)return payDialog(dj[0],refresh);
- dialog(`<h3>تسديد دفعة — ${esc(c.name)}</h3><p class="mut">إجمالي المتبقي: <b class="red">${dn(c.rem)}</b> على ${dj.length} أعمال. تُوزَّع الدفعة على الأعمال من الأقدم إلى الأحدث.</p>
+ dialog(`<h3>تسديد دفعة — ${esc(c.name)}</h3>${WH()}<p class="mut">إجمالي المتبقي: <b class="red">${dn(c.rem)}</b> على ${dj.length} أعمال. تُوزَّع الدفعة على الأعمال من الأقدم إلى الأحدث.</p>
   <label for="pa">المبلغ (د.ل)</label><input id="pa" name="a" inputmode="decimal" placeholder="0"><div class="err" id="pe"></div>
   <div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-act="fillRem" data-v="${c.rem}">تسديد كل الديون (${fm(c.rem)})</button></div>
   <div class="g2"><div><label for="pdd">التاريخ</label><input id="pdd" type="date" name="d" value="${today()}"></div><div><label for="pn">ملاحظة</label><input id="pn" name="n" placeholder="اختياري"></div></div>
@@ -1490,7 +1547,7 @@ function custPayDialog(k){const c=customers().get(k);if(!c||!c.rem)return;
   for(const j of dj){if(a<=0.0005)break;const p=r3(Math.min(rem(j),a));j.payments.push({id:uid(),amount:p,date:d,note:n||'دفعة'});a=r3(a-p);cnt++}
   save(true);toast('تم توزيع الدفعة على '+cnt+(cnt===1?' عمل':' أعمال'));refresh()})}
 function oldDebtDialog(){
- dialog(`<h3>دين قديم من الدفتر</h3><p class="mut">لتسجيل ديون الزبائن السابقة بسرعة، بدون تفاصيل العمل.</p>
+ dialog(`<h3>دين قديم من الدفتر</h3>${WH()}<p class="mut">لتسجيل ديون الزبائن السابقة بسرعة، بدون تفاصيل العمل.</p>
   <label for="oc">اسم الزبون *</label><input id="oc" name="c" list="custl" autocomplete="off">${custOpts()}<div class="err" id="oe1"></div>
   <div class="g2"><div><label for="op">الهاتف</label><input id="op" name="p" inputmode="tel" dir="ltr" style="text-align:right"></div><div><label for="oa">المبلغ المتبقي عليه *</label><input id="oa" name="a" inputmode="decimal" placeholder="0"><div class="err" id="oe2"></div></div></div>
   <div class="g2"><div><label for="od">تاريخ الدين</label><input id="od" type="date" name="d" value="${today()}"></div><div><label for="on">ملاحظة</label><input id="on" name="n" placeholder="مثال: باب حديد 2024"></div></div>
@@ -1536,13 +1593,13 @@ function expList(){
 }
 function expDialog(e){
  const isNew=!e;e=e||{cat:D.settings.cats[0]||'مصاريف أخرى',date:today(),desc:'',amount:'',img:''};dlgImg=e.img||null;expTarget='dlg';
- dialog(`<h3>${isNew?'إضافة مصروف للورشة':'تعديل المصروف'}</h3>
+ dialog(`<h3>${isNew?'إضافة مصروف للورشة':'تعديل المصروف'}</h3>${WH()}
   <div class="g2"><div><label for="xc">نوع المصروف</label><select id="xc" name="c">${catOpts(e.cat)}</select></div>
   <div><label for="xd">التاريخ</label><input id="xd" type="date" name="d" value="${e.date}"></div></div>
   <label for="xs">البيان *</label><input id="xs" name="s" value="${esc(e.desc)}" placeholder="مثال: فاتورة كهرباء شهر ديسمبر"><div class="err" id="xe1"></div>
   <label for="xa">المبلغ المدفوع (د.ل) *</label><input id="xa" name="a" inputmode="decimal" value="${esc(e.amount)}" placeholder="0"><div class="err" id="xe2"></div>
   <button type="button" class="btn sm full" style="margin-top:12px" data-act="expPic" data-v="dlg" id="xpb">${icon.cam} ${dlgImg?'تم إرفاق صورة الإيصال ✓ (تغيير)':'إرفاق صورة الإيصال (اختياري)'}</button>
-  ${isNew?'<p class="note" style="margin:10px 0 0">هنا مصاريف تشغيل الورشة فقط (إيجار، كهرباء، صيانة…). المواد الخام تُسجل داخل عمل الزبون.</p>':`<div class="g2" style="margin-top:8px">${e.img?`<button type="button" class="btn sm" data-act="zoom" data-v="${esc(e.img)}">${icon.img} عرض الإيصال</button>`:'<span></span>'}<button type="button" class="btn sm soft" data-m="1" data-act="delExp" data-id="${e.id}">${icon.trash} حذف المصروف</button></div>`}
+  ${isNew?'<p class="note" style="margin:10px 0 0">هنا مصاريف تشغيل الورشة فقط (إيجار، كهرباء، صيانة…). المواد الخام تُسجل داخل عمل الزبون.</p>':`<div class="g2" style="margin-top:8px">${e.img?`<button type="button" class="btn sm" data-act="zoom" data-v="${esc(e.img)}">${icon.img} عرض الإيصال</button>`:'<span></span>'}<button type="button" class="btn sm soft" data-m="1" data-act="delExp" data-id="${e.id}">${icon.trash} حذف المصروف</button></div>${mixOn('move')?`<button type="button" class="btn sm full" style="margin-top:8px" data-m="1" data-act="moveExp" data-id="${e.id}">⇄ نقل إلى نشاط آخر</button>`:''}`}
   <div class="acts"><button type="button" class="btn" data-act="dlgNo">إلغاء</button><button class="btn nv">حفظ</button></div>`,
  fd=>{const s=String(fd.get('s')||'').trim(),a=num(fd.get('a'));
   $('#xe1').textContent=hasLetters(s)?'':'اكتب وصفاً واضحاً';$('#xe2').textContent=a>0?'':'اكتب المبلغ';
@@ -1556,7 +1613,7 @@ $('#fExp').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.ta
 /* suppliers */
 const supOpts=()=>`<datalist id="supl2">${[...suppliers().values()].map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>`;
 function sBuyDialog(name,x){
- dialog(`<h3>${x?'تعديل دين لمورد':'دين لمورد'}</h3><p class="mut">لدين قديم أو شيء غير مرتبط بزبون. مواد زبون اشتريتها بالدين سجلها في فواتير المواد داخل عمله واختر «بالدين من المورد» — تُضاف هنا تلقائياً.</p>
+ dialog(`<h3>${x?'تعديل دين لمورد':'دين لمورد'}</h3>${WH()}<p class="mut">لدين قديم أو شيء غير مرتبط بزبون. مواد زبون اشتريتها بالدين سجلها في فواتير المواد داخل عمله واختر «بالدين من المورد» — تُضاف هنا تلقائياً.</p>
   <label for="sbs">اسم المورد *</label><input id="sbs" name="s" list="supl2" value="${esc(x?x.supplier:name||'')}" autocomplete="off">${supOpts()}<div class="err" id="sbe1"></div>
   <div class="g2"><div><label for="sba">المبلغ (د.ل) *</label><input id="sba" name="a" inputmode="decimal" value="${x?esc(x.amount):''}" placeholder="0"><div class="err" id="sbe2"></div></div><div><label for="sbd">التاريخ</label><input id="sbd" type="date" name="d" value="${x?x.date:today()}"></div></div>
   <label for="sbn">البيان</label><input id="sbn" name="n" value="${x?esc(x.note):''}" placeholder="مثال: 20 عود مربع 40×40 للمخزون">
@@ -1564,7 +1621,7 @@ function sBuyDialog(name,x){
  fd=>{const s=String(fd.get('s')||'').trim(),a=num(fd.get('a'));$('#sbe1').textContent=hasLetters(s)?'':'اكتب اسم المورد';$('#sbe2').textContent=a>0?'':'اكتب المبلغ';if(!hasLetters(s)||a<=0)return false;
   const o={supplier:s,amount:r3(a),date:fd.get('d')||today(),note:String(fd.get('n')||'').trim()};if(x)Object.assign(x,o);else D.sdebts.push({id:uid(),...o});save(true);toast('تم الحفظ');refresh()})}
 function sPayDialog(name,x){const sp=name&&suppliers().get(cKey(name));
- dialog(`<h3>${x?'تعديل دفعة لمورد':'دفعة لمورد'}</h3>${sp&&!x?`<p class="mut">المتبقي للمورد: <b class="red">${dn(sp.bal)}</b></p>`:''}
+ dialog(`<h3>${x?'تعديل دفعة لمورد':'دفعة لمورد'}</h3>${WH()}${sp&&!x?`<p class="mut">المتبقي للمورد: <b class="red">${dn(sp.bal)}</b></p>`:''}
   <label for="sps">اسم المورد *</label><input id="sps" name="s" list="supl2" value="${esc(x?x.supplier:name||'')}" autocomplete="off">${supOpts()}<div class="err" id="spe1"></div>
   <div class="g2"><div><label for="spa">المبلغ (د.ل) *</label><input id="spa" name="a" inputmode="decimal" value="${x?esc(x.amount):''}" placeholder="0"><div class="err" id="spe2"></div></div><div><label for="spd">التاريخ</label><input id="spd" type="date" name="d" value="${x?x.date:today()}"></div></div>
   ${sp&&sp.bal>0&&!x?`<button type="button" class="btn sm" style="margin-top:8px" data-act="fillRem" data-v="${sp.bal}" data-t="spa">دفع كامل المتبقي (${fm(sp.bal)})</button>`:''}
@@ -1582,7 +1639,7 @@ function supView(k){const s=suppliers().get(k);if(!s)return{title:'',body:'<div 
 /* ---------- WORKERS ---------- */
 function wtxDialog(name,type,x){
  const a=acct(name);
- dialog(`<h3>${x?'تعديل':''} ${WTX[x?x.type:type]} — ${esc(name)}</h3>
+ dialog(`<h3>${x?'تعديل':''} ${WTX[x?x.type:type]} — ${esc(name)}</h3>${WH()}
   <p class="mut">${(x?x.type:type)==='adv'?'مبلغ يأخذه العامل مقدماً، يُخصم من مستحقاته.':(x?x.type:type)==='pay'?'دفعة للعامل من أجوره المستحقة على الأعمال.':'أجرة غير مرتبطة بعمل معين (مثل أجرة يوم)، تُسجل مدفوعة.'} ${a.bal>0?'المستحق له الآن: <b>'+dn(a.bal)+'</b>':a.bal<0?'عليه سلفة: <b class="red">'+dn(-a.bal)+'</b>':''}</p>
   <div class="g2"><div><label for="ta">المبلغ (د.ل) *</label><input id="ta" name="a" inputmode="decimal" value="${x?esc(x.amount):type==='pay'&&a.bal>0?a.bal:''}" placeholder="0"><div class="err" id="tae"></div></div><div><label for="td">التاريخ</label><input id="td" type="date" name="d" value="${x?x.date:today()}"></div></div>
   <label for="tn">ملاحظة</label><input id="tn" name="n" value="${x?esc(x.note):''}" placeholder="اختياري">
@@ -1653,7 +1710,7 @@ function vStats(){
  $('#view').innerHTML=`
  <div class="card noprint"><div class="seg">${modes.map(([k,l])=>`<button class="chip ${st.stM===k?'on':''}" data-act="stMode" data-v="${k}">${l}</button>`).join('')}</div>${nav}</div>
  <p class="sttl">${esc(R.label)}</p>
- <div class="hb2">${big('jobs','قيمة الأعمال',T.value,T.jobs.length+(T.jobs.length===1?' عمل':' أعمال'),P&&P.value)}${big('profit','ربح الأعمال',T.profit,'بعد المواد والأجور',P&&P.profit)}</div>
+ <div class="hb2">${big('jobs','قيمة الأعمال',T.value,T.jobs.length+(T.jobs.length===1?' عمل':' أعمال'),P&&P.value)}${isLocked('profit')?`<button type="button" class="hero hb" data-act="drill" data-v="profit"><small>ربح الأعمال</small><div class="big">🔒</div><small>اضغط وأدخل كلمة السر</small></button>`:big('profit','ربح الأعمال',T.profit,'بعد المواد والأجور',P&&P.profit)}</div>
  <div class="stgrid">
   ${card('wages','أجور العمال',T.wT,'or')}
   ${card('mats','تكلفة المواد الخام',T.mT,'red')}
@@ -1780,6 +1837,8 @@ function vMore(){
    ${D.sample?'<button class="btn red full" data-act="clearAll">مسح البيانات التجريبية والبدء من جديد</button>':'<button class="btn red full" data-act="clearAll">مسح كل بيانات هذا النشاط</button>'}
    <button class="btn sm full" style="margin-top:8px" data-act="loadSample">تحميل بيانات تجريبية للتجربة</button>
    <button class="btn sm full red" style="margin-top:8px" data-act="delBiz">حذف هذا النشاط بالكامل</button>`)}
+ ${mixSection()}
+ ${lockSection()}
  </div>`;
 }
 const imgKeys=d=>{const s=new Set();(d.jobs||[]).forEach(j=>{(j.receipts||[]).forEach(r=>r&&r.img&&s.add(r.img));(j.photos||[]).forEach(p=>p&&p.img&&s.add(p.img))});(d.expenses||[]).forEach(e=>e&&e.img&&s.add(e.img));return s};
@@ -1805,11 +1864,18 @@ document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-act]');if(!el)return;
  const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;
  if(el.dataset.m)closeDlg(false);
+ {const lk=lockKeyFor(a,el);if(lk&&isLocked(lk)){if(!(await askLock(lk==='lockcfg'?'إعدادات القفل محمية':'محمي بكلمة سر المدير')))return;await new Promise(r=>setTimeout(r,180));if(stack.length)drawSheet()}}
  if(el.tagName==='SELECT'||el.tagName==='TEXTAREA'||el.tagName==='INPUT')return;
  const j=id&&findJob(id);
  const P=()=>el.dataset.p;
  switch(a){
   case'tab':if(stack.length)closeAll();go(v);break;
+  case'lockNow':lockOff();if(tab!=='jobs'&&isLocked(tab)){go('jobs')}else render();toast('تم القفل');break;
+  case'lkChange':changeLockDialog();break;
+  case'moveJob':if(j)moveDialog('job',j);break;
+  case'moveExp':{const x=D.expenses.find(x=>x.id===id);if(x)moveDialog('exp',x);break}
+  case'whSwitch':closeDlg(false);if(stack.length)closeAll();showPicker();break;
+  case'setBadge':{const b=bizOf(curId);if(b){b.badge=v;metaSave();render();toast('تم تغيير لون الشارة')}break}
   case'tog':opened.has(v)?opened.delete(v):opened.add(v);refresh();break;
   case'qaPay':pickJobDialog('pay');break;
   case'qaWage':pickJobDialog('wage');break;
@@ -1927,6 +1993,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.dataset.mix){META.mix=META.mix||{};META.mix[t.dataset.mix]=t.checked;metaSave();toast(t.checked?'تم التفعيل':'تم الإيقاف');render();return}
+ if(t.dataset.lock){const c=lockCfg();c.items[t.dataset.lock]=t.checked;metaSave();toast(t.checked?'أصبحت محمية بكلمة السر':'أُلغيت الحماية');const b=$('#lkb');if(b)b.hidden=!(anyLock()&&unlocked);return}
  if(t.dataset.act==='status'){const j=findJob(t.dataset.id);setStatus(j,t.value);save(true);toast('تم تحديث الحالة: '+STATUS[t.value]);drawSheet()}
  if(t.dataset.rsrc){const top=stack[stack.length-1];const j=top&&D.jobs.find(j=>j.receipts.some(r=>r.id===top.rid));if(j){j.receipts.find(r=>r.id===top.rid).src=t.dataset.rsrc;save(true);drawSheet()}}
  if(t.id==='sk'&&t.value.trim())saveKey();
@@ -1935,8 +2003,146 @@ document.addEventListener('change',e=>{
  if(t.id==='stMon'&&t.value){st.stMon=t.value;vStats()}
  if(t.dataset.set==='openDate'||t.dataset.set==='openBal')save(true);
 });
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab){tab=h;render()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab){if(isLocked(h)){try{history.replaceState(history.state,'','#'+tab)}catch(e){}return}tab=h;render()}});
 
+/* ---------- PREVENT MIXING BETWEEN BUSINESSES (each part can be switched on/off in Settings) ---------- */
+const BADGES=[{id:'coral',n:'برتقالي',bg:'#FAECE7',fg:'#712B13',c:'#D85A30'},{id:'teal',n:'أخضر',bg:'#E1F5EE',fg:'#085041',c:'#1D9E75'},{id:'blue',n:'أزرق',bg:'#E6F1FB',fg:'#0C447C',c:'#378ADD'},
+ {id:'amber',n:'ذهبي',bg:'#FAEEDA',fg:'#633806',c:'#BA7517'},{id:'pink',n:'وردي',bg:'#FBEAF0',fg:'#72243E',c:'#D4537E'},{id:'purple',n:'بنفسجي',bg:'#EEEDFE',fg:'#3C3489',c:'#7F77DD'}];
+const MIX=[['mark','لون واسم النشاط دائماً','شارة ملونة باسم النشاط وخط ملون تحت الشريط العلوي'],
+ ['where','إظهار مكان الحفظ','سطر «سيُحفظ في» في نوافذ الحفظ، واسم النشاط في رسالة «تم الحفظ»'],
+ ['warn','تنبيه عند الشك','إذا كان الزبون مسجلاً في النشاط الآخر يسألك مرة واحدة'],
+ ['move','نقل إلى نشاط آخر','نقل عمل أو مصروف خاطئ إلى النشاط الصحيح بضغطتين، مع تراجع']];
+const mixOn=k=>{const m=META&&META.mix||{};if(m[k]===false)return false;return k==='mark'||(META.biz||[]).length>1};
+const bizOf=id=>META.biz.find(b=>b.id===id);
+const badgeOf=b=>{if(!b)return BADGES[0];const i=META.biz.indexOf(b);return BADGES.find(x=>x.id===b.badge)||BADGES[(i<0?0:i)%BADGES.length]};
+const bizInitial=n=>((String(n||'').replace(/^(ورشة|محل|شركة|مؤسسة|معرض)\s+/,'').trim().split(/\s+/)[0]||'?').replace(/^ال(?=..)/,'')).charAt(0);
+let LOGO0=null;
+function applyMark(){const lg=document.querySelector('.top .logo');if(!lg)return;if(LOGO0===null)LOGO0=lg.innerHTML;
+ const b=bizOf(curId),on=!!b&&mixOn('mark'),bd=badgeOf(b);document.documentElement.classList.toggle('mk',on);
+ if(on){document.documentElement.style.setProperty('--bizc',bd.c);lg.textContent=bizInitial(b.name);lg.style.background=bd.bg;lg.style.color=bd.fg;lg.classList.add('bzl')}
+ else{lg.innerHTML=LOGO0;lg.style.background='';lg.style.color='';lg.classList.remove('bzl')}}
+/* the "will be saved in" line inside save windows */
+function WH(){if(!curId||!mixOn('where'))return'';const b=bizOf(curId),bd=badgeOf(b);
+ return `<div class="wh" style="background:${bd.bg};color:${bd.fg}"><span class="whb" style="background:${bd.c}">${esc(bizInitial(b.name))}</span><span class="sp">سيُحفظ في: <b>${esc(b.name)}</b></span><button type="button" class="linkb" data-act="whSwitch" style="color:${bd.fg}">تغيير</button></div>`}
+/* customers of the other businesses (for the smart warning) */
+let OTHERS=[];
+async function loadOthers(){const out=[];for(const b of META.biz){if(b.id===curId)continue;const d=await dbGet('kv','biz:'+b.id);if(!d)continue;const keys=new Set(),ph=new Set();
+ (d.jobs||[]).forEach(j=>{if(!j)return;const k=cKey(j.customer);if(k)keys.add(k);const p=toEn(j.phone||'').replace(/\D/g,'').slice(-9);if(p.length>=9)ph.add(p)});out.push({id:b.id,keys,ph})}OTHERS=out}
+const otherFor=(name,phone)=>{if(customers().get(cKey(name)))return null;const p=toEn(phone||'').replace(/\D/g,'').slice(-9);return OTHERS.find(o=>o.keys.has(cKey(name))||(p.length>=9&&o.ph.has(p)))||null};
+/* move a job or an expense into another business (kept whole: payments, wages, receipts, photos) */
+async function addToBiz(tid,kind,item){const t=norm(await dbGet('kv','biz:'+tid));const x=JSON.parse(JSON.stringify(item));
+ if(kind==='job'){if(!x.old)x.no=++t.seq;if(x.type&&x.type!==OLD&&!t.settings.types.includes(x.type))t.settings.types.push(x.type);(x.wages||[]).forEach(w=>{if(w.worker&&!t.workers.some(n=>cKey(n)===cKey(w.worker)))t.workers.push(w.worker)});t.jobs.push(x)}
+ else{t.expenses.push(x);if(x.cat!==DRAW&&!t.settings.cats.includes(x.cat))t.settings.cats.push(x.cat)}
+ await dbPut('kv','biz:'+tid,t);return x}
+async function removeFromBiz(tid,kind,id){const t=await dbGet('kv','biz:'+tid);if(!t)return;const k=kind==='job'?'jobs':'expenses';t[k]=(t[k]||[]).filter(x=>x&&x.id!==id);await dbPut('kv','biz:'+tid,t)}
+function moveDialog(kind,item){const others=META.biz.filter(b=>b.id!==curId);if(!others.length)return toast('لا يوجد نشاط آخر');let pick=others.length===1?others[0].id:null;
+ const what=kind==='job'?`عمل «${esc(item.customer)}» مع دفعاته وأجوره وفواتير المواد والصور`:`مصروف «${esc(item.desc)}»`;
+ dialog(`<h3>نقل إلى نشاط آخر</h3><p class="mut">${what} سيُنقل من «${esc(D.settings.name)}» إلى:</p>
+  <div class="rows" style="margin-top:12px" id="mvl">${others.map(b=>{const bd=badgeOf(b);return `<button type="button" class="rw mvb ${pick===b.id?'sel':''}" data-b="${b.id}"><div class="ic" style="background:${bd.bg};color:${bd.fg};font-weight:700;font-size:18px">${esc(bizInitial(b.name))}</div><div class="tx"><b>${esc(b.name)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}</div><span class="mvc">${pick===b.id?'✓':''}</span></button>`}).join('')}</div>
+  <div class="acts"><button type="button" class="btn" data-act="dlgNo">إلغاء</button><button type="button" class="btn pri" id="mvGo">نقل الآن</button></div>`,()=>false);
+ $('#mvl').querySelectorAll('.mvb').forEach(el=>el.onclick=()=>{pick=el.dataset.b;$('#mvl').querySelectorAll('.mvb').forEach(x=>{x.classList.toggle('sel',x===el);x.querySelector('.mvc').textContent=x===el?'✓':''})});
+ $('#mvGo').onclick=async()=>{if(!pick)return toast('اختر النشاط');const tb=bizOf(pick);const list=kind==='job'?D.jobs:D.expenses;const i=list.indexOf(item);if(i<0)return;
+  await addToBiz(pick,kind,item);list.splice(i,1);await flush();closeDlg(false);if(stack.length)closeAll();else render();loadOthers();
+  toast('تم النقل إلى '+tb.name,()=>{list.splice(Math.min(i,list.length),0,item);removeFromBiz(pick,kind,item.id).then(loadOthers)})}}
+function mixSection(){const m=META.mix||{},on=MIX.filter(([k])=>m[k]!==false).length,b=bizOf(curId),bd=badgeOf(b);
+ return sect('s_mix','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18"/><path d="M9 14h6"/></svg>','منع الخلط بين الأنشطة',on+' من 4 مفعّلة'+(META.biz.length<2?' · تعمل عند وجود نشاطين':''),'',
+ `${MIX.map(([k,l,d])=>`<label class="tgl"><span><b style="display:block;font-weight:500">${l}</b><small class="mut" style="display:block;font-size:13px;margin-top:2px">${d}</small></span><input type="checkbox" class="swt" data-mix="${k}" ${m[k]!==false?'checked':''}></label>`).join('')}
+  <p class="mut" style="margin:16px 2px 8px">لون شارة «${esc(b?b.name:'')}»</p>
+  <div class="bdg">${BADGES.map(x=>`<button type="button" class="${bd.id===x.id?'on':''}" data-act="setBadge" data-v="${x.id}" aria-label="${x.n}" aria-pressed="${bd.id===x.id}" style="background:${x.bg};color:${x.fg}">${esc(bizInitial(b?b.name:''))}</button>`).join('')}</div>
+  <p class="note" style="margin:10px 2px 0">لون التطبيق نفسه لا يتغير — هذا اللون للشارة والخط الملون فقط، ويمكن أن يكون لكل نشاط لونه.</p>`)}
+
+/* ---------- MANAGER LOCK: PIN or pattern; default 00000 ---------- */
+const LOCKS=[['debts','صفحة الديون'],['expenses','صفحة المصروفات'],['stats','صفحة الإحصائيات'],['more','صفحة الإعدادات'],
+ ['del','حذف أي شيء (عمل، دفعة، أجرة، مصروف…)'],['profit','الأرباح والتقرير الداخلي'],['workers','حسابات العمال والسلف'],
+ ['edit','تعديل الأعمال والدفعات والمصروفات'],['data','النسخ الاحتياطي ومسح البيانات'],['biz','التبديل بين الأنشطة وإضافة نشاط']];
+const LOCKACT={delJob:'del',delPay:'del',delWage:'del',delRc:'del',delPhoto:'del',delExp:'del',delSBuy:'del',delSPay:'del',delWtx:'del',delWorker:'del',delType:'del',delCat:'del',
+ intReport:'profit',printStats:'profit',openWorker:'workers',workerP:'workers',wtx:'workers',editWtx:'workers',
+ editJob:'edit',moveJob:'edit',moveExp:'edit',whSwitch:'biz',editPay:'edit',editWage:'edit',editExp:'edit',editSBuy:'edit',editSPay:'edit',
+ share:'data',export:'data',import:'data',exportCopy:'data',clearAll:'data',loadSample:'data',delBiz:'data',delKey:'lockcfg',
+ switchBiz:'biz',addBiz:'biz'};
+let unlocked=false,lkFails=0,lkWait=0;
+const lockCfg=()=>{if(!META.lock||typeof META.lock!=='object')META.lock={method:'pin',len:5,hash:'',salt:'',def:true,items:{}};if(!META.lock.items)META.lock.items={};return META.lock};
+const anyLock=()=>Object.values(lockCfg().items).some(Boolean);
+const isLocked=k=>!unlocked&&(k==='lockcfg'||!!lockCfg().items[k]);
+function lockKeyFor(a,el){const v=el.dataset.v;
+ if(a==='tab'&&['debts','expenses','stats','more'].includes(v))return v;
+ if(a==='tog'&&v==='s_lock')return 'lockcfg';
+ if(a==='tog'&&v==='pr')return 'profit';
+ if(a==='drill'&&(v==='profit'||v==='jobs'))return 'profit';
+ return LOCKACT[a]||null}
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ catch(e){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return'f'+(h>>>0).toString(16)}}
+async function checkSecret(sec){const c=lockCfg();if(c.def||!c.hash)return sec==='pin:00000';return(await sha(c.salt+sec))===c.hash}
+function lockOff(){if(!unlocked)return;unlocked=false;const b=$('#lkb');if(b)b.hidden=true}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lockOff()});
+/* PIN keypad or 3×3 pattern; calls done(secret) */
+function padHtml(method){return method==='pattern'
+ ?`<div class="ptn" id="ptn"><svg id="ptnSvg"></svg>${[...Array(9)].map((_,i)=>`<i data-d="${i}"></i>`).join('')}</div>`
+ :`<div class="pdots" id="pdots"></div><div class="pad">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" class="pkey" data-k="${k}" aria-label="${k==='⌫'?'مسح':k}">${k}</button>`:'<span></span>').join('')}</div>`}
+function bindPad(method,{len,done,onInput}){
+ if(method==='pattern'){const box=$('#ptn'),svg=$('#ptnSvg'),dots=[...box.querySelectorAll('i')];let seq=[],on=false,cur=null;
+  const C=()=>{const b=box.getBoundingClientRect();return dots.map(d=>{const r=d.getBoundingClientRect();return{x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top}})};let P=C();
+  const draw=()=>{const pts=seq.map(i=>P[i]);let h=pts.map((p,i)=>i?`<line x1="${pts[i-1].x}" y1="${pts[i-1].y}" x2="${p.x}" y2="${p.y}"/>`:'').join('');if(on&&cur&&pts.length)h+=`<line x1="${pts[pts.length-1].x}" y1="${pts[pts.length-1].y}" x2="${cur.x}" y2="${cur.y}" class="tl"/>`;svg.innerHTML=h;dots.forEach((d,i)=>d.classList.toggle('on',seq.includes(i)))};
+  const add=i=>{if(seq.includes(i))return;const l=seq[seq.length-1];if(l!==undefined){const m=(l+i)/2;if(Number.isInteger(m)&&Math.abs(l%3-i%3)!==1&&Math.abs(Math.floor(l/3)-Math.floor(i/3))!==1&&!seq.includes(m))seq.push(m)}seq.push(i);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const hit=(x,y)=>{const r=box.getBoundingClientRect().width*.13;P.forEach((p,i)=>{if(Math.hypot(p.x-x,p.y-y)<r)add(i)})};
+  const pos=e=>{const b=box.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  box.addEventListener('pointerdown',e=>{e.preventDefault();P=C();seq=[];on=true;box.setPointerCapture(e.pointerId);cur=pos(e);hit(cur.x,cur.y);draw()});
+  box.addEventListener('pointermove',e=>{if(!on)return;cur=pos(e);hit(cur.x,cur.y);draw()});
+  const end=()=>{if(!on)return;on=false;cur=null;draw();const s=seq.slice();setTimeout(()=>{seq=[];draw()},350);if(s.length)done(s.join('-'),s.length)};
+  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  return{clear(){seq=[];draw()}}}
+ let val='';const dotsEl=$('#pdots');const show=()=>{const n=Math.max(len||0,val.length,4);dotsEl.innerHTML=[...Array(n)].map((_,i)=>`<i class="${i<val.length?'on':''}"></i>`).join('');onInput&&onInput(val)};show();
+ $('#dlg').querySelectorAll('.pkey').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(k==='⌫')val=val.slice(0,-1);else if(val.length<8)val+=k;show();if(len&&val.length===len){const v=val;setTimeout(()=>{done(v,v.length)},120)}}));
+ return{clear(){val='';show()},get(){return val}}}
+/* ask for the manager password; resolves true when correct */
+function askLock(title){const c=lockCfg();
+ return new Promise(res=>{let ok=false;
+  dialog(`<h3 style="text-align:center">${esc(title||'هذه الصفحة محمية')}</h3><p class="mut" style="text-align:center">${c.method==='pattern'?'ارسم نمط المدير':'أدخل رقم المدير'}${c.def?' — الرقم الافتراضي 00000':''}</p>
+   ${padHtml(c.method)}<p class="err" id="lkErr" style="text-align:center;min-height:20px"></p>
+   <div class="acts"><button type="button" class="btn" data-act="dlgNo">إلغاء</button></div>
+   <p class="note" style="text-align:center;margin-top:12px">نسيت كلمة السر؟ لا يمكن استرجاعها. يجب مسح بيانات التطبيق ثم استرجاع آخر نسخة احتياطية.</p>`,()=>false).then(()=>res(ok));
+  const pad=bindPad(c.method,{len:c.method==='pin'?c.len:0,done:async(s)=>{
+   if(Date.now()<lkWait){$('#lkErr').textContent='انتظر قليلاً ثم حاول مرة أخرى';pad.clear();return}
+   if(await checkSecret((c.method==='pattern'?'pat:':'pin:')+s)){ok=true;unlocked=true;lkFails=0;closeDlg(true);const b=$('#lkb');if(b)b.hidden=!anyLock()}
+   else{lkFails++;if(lkFails>=5){lkWait=Date.now()+30000;lkFails=0;$('#lkErr').textContent='محاولات كثيرة خاطئة — انتظر 30 ثانية'}else $('#lkErr').textContent=c.method==='pattern'?'النمط غير صحيح':'الرقم غير صحيح';
+    const d=$('#dlg');d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk');try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}pad.clear()}}})})}
+/* set a new PIN or pattern (twice) */
+function newSecretFlow(method){let first=null;
+ const step=()=>{dialog(`<h3 style="text-align:center">${method==='pattern'?(first?'ارسم النمط مرة ثانية للتأكيد':'ارسم النمط الجديد'):(first?'أعد كتابة الرقم للتأكيد':'اكتب الرقم السري الجديد')}</h3>
+   <p class="mut" style="text-align:center">${method==='pattern'?'صل 4 نقاط على الأقل':'من 4 إلى 8 أرقام'}</p>${padHtml(method)}<p class="err" id="lkErr" style="text-align:center;min-height:20px"></p>
+   <div class="acts"><button type="button" class="btn" data-act="dlgNo">إلغاء</button>${method==='pin'?'<button type="button" class="btn pri" id="lkOk">التالي</button>':''}</div>`,()=>false);
+  const take=async(s,n)=>{if(method==='pattern'&&n<4){$('#lkErr').textContent='صل 4 نقاط على الأقل';return}if(method==='pin'&&(n<4||n>8)){$('#lkErr').textContent='الرقم من 4 إلى 8 أرقام';return}
+   if(!first){first=s;step();return}
+   if(s!==first){first=null;toast('غير متطابق — حاول من جديد');step();return}
+   const c=lockCfg(),salt=uid()+uid();c.method=method;c.len=method==='pin'?s.length:0;c.salt=salt;c.hash=await sha(salt+(method==='pattern'?'pat:':'pin:')+s);c.def=false;await metaSave();unlocked=true;closeDlg(true);opened.add('s_lock');render();
+   dialog(`<h3>✓ تم حفظ كلمة السر الجديدة</h3><p class="mut">${method==='pattern'?'النمط':'الرقم السري'} الجديد مطلوب الآن لفتح ما اخترته، ولفتح إعدادات القفل. احفظه جيداً — لا يمكن استرجاعه.</p><div class="acts"><button class="btn pri">حسناً</button></div>`,()=>true)};
+  const pad=bindPad(method,{len:0,done:take});const ok=$('#lkOk');if(ok)ok.addEventListener('click',()=>{const v=pad.get();take(v,v.length)})};
+ step()}
+function changeLockDialog(){
+ dialog(`<h3>تغيير كلمة سر المدير</h3><p class="mut">اختر طريقة الدخول:</p>
+  <div class="rows" style="margin-top:12px"><button type="button" class="rw" id="lkPin"><div class="ic">${LOCKI}</div><div class="tx"><b>رقم سري (PIN)</b><small>من 4 إلى 8 أرقام</small></div>${CHEV}</button>
+  <button type="button" class="rw" id="lkPat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/><path d="M5 5l7 7 7-7M12 12v7"/></svg></div><div class="tx"><b>نمط (رسم)</b><small>صل النقاط بإصبعك</small></div>${CHEV}</button></div>
+  <div class="acts"><button type="button" class="btn" data-act="dlgNo">إلغاء</button></div>`,()=>false);
+ $('#lkPin').onclick=()=>{closeDlg(false);setTimeout(()=>newSecretFlow('pin'),60)};$('#lkPat').onclick=()=>{closeDlg(false);setTimeout(()=>newSecretFlow('pattern'),60)}}
+const LOCKI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function lockSection(){const c=lockCfg(),n=LOCKS.filter(([k])=>c.items[k]).length;
+ return sect('s_lock',LOCKI,'قفل المدير (كلمة سر)',c.def?'الرقم الحالي 00000 (الافتراضي) — غيّره':(n?n+' محمية':'لا شيء محمي بعد')+' · '+(c.method==='pattern'?'نمط':'رقم سري'),'',
+ `<div class="keybox ${c.def?'':'ok'}">${c.def?'كلمة السر الآن هي الافتراضية <b dir="ltr">00000</b>. غيّرها حتى تكون أنت فقط من يفتح ما تحميه.':'✓ كلمة السر خاصة بك ('+(c.method==='pattern'?'نمط':'رقم سري من '+c.len+' أرقام')+'). إعدادات القفل نفسها تحتاج كلمة السر.'}</div>
+  <p class="mut" style="margin:14px 2px 4px">ما الذي يحتاج كلمة سر المدير؟</p>
+  ${LOCKS.map(([k,l])=>`<label class="tgl"><span>${esc(l)}</span><input type="checkbox" class="swt" data-lock="${k}" ${c.items[k]?'checked':''}></label>`).join('')}
+  <div class="acts2"><button class="btn pri" data-act="lkChange">تغيير كلمة السر</button><button class="btn" data-act="lockNow">قفل الآن</button></div>
+  <p class="note" style="margin:12px 2px 0">بعد إدخال كلمة السر يبقى التطبيق مفتوحاً حتى تضغط «قفل الآن» أو زر القفل في الأعلى، أو تخرج من التطبيق.</p>`)}
+
+
+/* ---------- press feedback: ripple from the touch point on every tappable thing ---------- */
+const RIP='.btn,.rw,.chip,.big4 button,.bn button,.pkey,.jc,.stc,.hero.hb,.sw button,.lay button,.fab,.th,.li.tap,.bz,.swb,.tgl';
+document.addEventListener('touchstart',()=>{},{passive:true});  /* lets iPhones show the pressed state */
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;let el=e.target.closest(RIP+',.qa button');if(!el||el.disabled||e.target.closest('input,select,textarea'))return;
+ if(el.matches('.qa button'))el=el.querySelector('i')||el;
+ const r=el.getBoundingClientRect();if(!r.width)return;const d=Math.max(r.width,r.height)*2.1,sp=document.createElement('span');sp.className='rpl';
+ sp.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+ const cs=getComputedStyle(el);if(cs.position==='static')el.style.position='relative';if(cs.overflow!=='hidden')el.style.overflow='hidden';
+ el.appendChild(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
 /* ---------- long press: hold any item to open/edit/delete it ---------- */
 let lpT=null,lpFired=false,lpX=0,lpY=0;
 const lpCancel=()=>{clearTimeout(lpT);document.querySelectorAll('.pressing').forEach(x=>x.classList.remove('pressing'))};
@@ -1951,13 +2157,13 @@ function lpMenu(el){
  const B=(act,label,cls='',o={})=>`<button type="button" class="btn full ${cls}" style="margin-top:8px" data-m="1" data-act="${act}" data-id="${esc(o.id??id)}" data-p="${esc(p)}" data-r="${esc(r)}" data-v="${esc(o.v??v)}">${label}</button>`;
  const j=id&&findJob(id),del=icon.trash+' ',ed=icon.edit+' ';let title='',btns='';
  switch(t){
-  case'job':if(!j)return;title=j.customer+(jobNo(j)?' '+jobNo(j):'');btns=B('openJob','فتح التفاصيل')+(rem(j)>0?B('addPay','+ تسديد دفعة','grn'):'')+B('editJob',ed+'تعديل البيانات')+B('delJob',del+'حذف العمل','soft');break;
+  case'job':if(!j)return;title=j.customer+(jobNo(j)?' '+jobNo(j):'');btns=B('openJob','فتح التفاصيل')+(rem(j)>0?B('addPay','+ تسديد دفعة','grn'):'')+B('editJob',ed+'تعديل البيانات')+(mixOn('move')?B('moveJob','⇄ نقل إلى نشاط آخر'):'')+B('delJob',del+'حذف العمل','soft');break;
   case'cust':{const c=customers().get(v);if(!c)return;const dj=c.jobs.filter(x=>rem(x)>0);title=c.name+' — متبقي '+dn(c.rem);btns=B('custPay','+ تسديد دفعة','grn')+B('openCust','صفحة الزبون وأعماله')+(dj.length===1?B('delJob',del+'حذف العمل والدين','soft',{id:dj[0].id}):'');break}
   case'pay':{const x=j&&j.payments.find(x=>x.id===p);if(!x)return;title='دفعة '+dn(num(x.amount));btns=B('editPay',ed+'تعديل الدفعة')+B('delPay',del+'حذف الدفعة','soft');break}
   case'wage':{const x=j&&j.wages.find(x=>x.id===p);if(!x)return;title=x.worker+' — '+dn(num(x.amount));btns=B('editWage',ed+'تعديل الأجرة')+B('delWage',del+'حذف الأجرة','soft');break}
   case'rc':{const x=j&&j.receipts.find(x=>x.id===r);if(!x)return;title=(x.supplier||'فاتورة مواد')+' — '+dn(rcCost(x));btns=B('openRc','فتح الفاتورة')+B('delRc',del+'حذف الفاتورة','soft');break}
   case'photo':title='صورة العمل';btns=B('zoom','عرض الصورة')+B('delPhoto',del+'حذف الصورة','soft');break;
-  case'exp':{const x=D.expenses.find(x=>x.id===id);if(!x)return;title=x.desc;btns=B('editExp',ed+'تعديل')+B('delExp',del+'حذف المصروف','soft');break}
+  case'exp':{const x=D.expenses.find(x=>x.id===id);if(!x)return;title=x.desc;btns=B('editExp',ed+'تعديل')+(mixOn('move')?B('moveExp','⇄ نقل إلى نشاط آخر'):'')+B('delExp',del+'حذف المصروف','soft');break}
   case'worker':title=v;btns=B('openWorker','حساب العامل')+B('delWorker',del+'حذف العامل من القائمة','soft');break;
   case'biz':{const b=META.biz.find(b=>b.id===id);if(!b)return;title=b.name;btns=B('openBiz','فتح')+B('delBiz',del+'حذف النشاط','soft');break}
   default:return;
@@ -1980,7 +2186,7 @@ async function showPicker(skipFlush){
  applyTheme(curTheme());
  const pk=$('#picker');
  pk.innerHTML=`${idb?'':'<div class="wrap" style="padding-top:10px"><div class="banner bad">⚠ الحفظ لا يعمل في هذه الصفحة (معاينة أو تصفح خفي) — أي تغيير سيضيع عند التحديث.</div></div>'}<div class="pkh"><div class="wrap"><p style="margin:0">مرحباً بك</p><h2>اختر النشاط</h2><p>كل نشاط له أعماله وديونه وعماله ومصروفاته الخاصة.</p></div></div>
- <div class="wrap pkl">${rows.map(({b,debt,act,n})=>`<div class="card bz lp" data-act="openBiz" data-id="${b.id}" data-lp="biz" role="button" tabindex="0"><div class="av" style="background:var(--acc)">${esc(((b.name.replace(/^(ورشة|محل|شركة|مؤسسة)\s+/,'').trim().split(/\s+/)[0]||'?').replace(/^ال(?=..)/,'')).charAt(0))}</div>
+ <div class="wrap pkl">${rows.map(({b,debt,act,n})=>`<div class="card bz lp" data-act="openBiz" data-id="${b.id}" data-lp="biz" role="button" tabindex="0"><div class="av" style="${mixOn('mark')?`background:${badgeOf(b).bg};color:${badgeOf(b).fg}`:'background:var(--acc)'}">${esc(((b.name.replace(/^(ورشة|محل|شركة|مؤسسة)\s+/,'').trim().split(/\s+/)[0]||'?').replace(/^ال(?=..)/,'')).charAt(0))}</div>
   <div class="sp"><h3>${esc(b.name)}</h3>${b.sub?`<div class="mut">${esc(b.sub)}</div>`:''}<div class="bzs"><span>${n} عمل</span><span>${act} جاري</span>${debt?`<span class="red">ديون ${fm(debt)} د.ل</span>`:''}</div></div>
   <span class="go">${icon.back.replace('M9 6l6 6-6 6','M15 6l-6 6 6 6')}</span></div>`).join('')||'<div class="card empty">لا توجد أنشطة بعد. أضف نشاطك الأول.</div>'}
  <button class="btn pri full" data-act="addBiz" style="min-height:54px;font-size:17px;border-radius:16px;margin-top:4px">+ إضافة نشاط جديد</button></div>`;
@@ -1990,7 +2196,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 async function openBiz(id){
  const b=META.biz.find(b=>b.id===id);if(!b)return showPicker(true);
  D=norm(await dbGet('kv','biz:'+id));D.settings.name=b.name;D.settings.sub=b.sub||'';Object.assign(D.settings,pickG());if(!D.settings.theme&&b.theme)D.settings.theme=b.theme;b.theme=D.settings.theme;
- curId=id;META.last=id;metaSave();save(true);applyTheme(curTheme());
+ curId=id;META.last=id;metaSave();save(true);applyTheme(curTheme());setTimeout(loadOthers,300);
  $('#picker').hidden=true;document.body.style.overflow='';st.q='';st.f='all';st.dq='';st.old=false;st.eq='';st.ec='';tab='jobs';try{history.replaceState(history.state,'','#jobs')}catch(e){}render();window.scrollTo(0,0);
 }
 function bizDialog(){
