@@ -18,10 +18,11 @@
 try{var c=localStorage.getItem('ws-theme-css');if(c)document.documentElement.style.cssText=c;var tc=localStorage.getItem('ws-theme-color');if(tc)document.querySelector('meta[name=theme-color]').content=tc}catch(e){}
 </script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/700.css">
+<!-- the font loads in the background: the app shows immediately even with no or weak internet -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5/700.css" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--acc:light-dark(#5a46a0,#a996f0);--soft:light-dark(#efebfa,#251f3d);--hero:linear-gradient(135deg,#3a2b61,#6a55b8);--dark:#3a2b61;--top:light-dark(#fff,#181b22);--topInk:light-dark(#1d2433,#eceef2);--ibBg:light-dark(#f0f2f7,#252a33);
  --bg:light-dark(#f4f6fa,#0f1115);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#1d2433,#eceef2);--mut:light-dark(#7b8496,#9aa1ae);--line:light-dark(#eceff4,#2a2f3a);--soft2:light-dark(#f3f5f9,#14171d);
@@ -308,6 +309,220 @@ label.chk{display:flex}
 .bz h3{font-size:18px;font-weight:700}
 .bz .go{color:var(--mut);flex:none}
 .bzs{display:flex;gap:14px;margin-top:4px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+
+/* ======================================================================
+   DESIGN v16 — calm, spacious, one accent colour (inspired by modern Libyan bank apps)
+   Every item is its own white card; big bold section titles; soft shadows;
+   buttons with comfortable padding so text never touches the edges.
+   ====================================================================== */
+:root{--bg:light-dark(#f4f6fa,#0f1115);--card:light-dark(#fff,#1a1d24);--ink:light-dark(#161c2b,#eceef2);--mut:light-dark(#7d8597,#9aa1ae);
+ --line:light-dark(#edf0f5,#2a2f3a);--soft2:light-dark(#f4f6fa,#14171d);--bd:light-dark(#eef1f6,#2a2f3a);
+ --sh:0 2px 14px rgba(25,40,80,.055);--r:22px;--grn:light-dark(#178a48,#4fd486);--red:light-dark(#d23a3a,#ff7676)}
+body{font-size:15.5px;line-height:1.65;letter-spacing:0;-webkit-font-smoothing:antialiased}
+.wrap{padding:0 18px}
+main{padding-top:18px}
+/* header: logo + name, calm */
+.top{padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:none;border-bottom:1px solid var(--line)}
+.top .wrap{gap:12px}
+.logo{width:46px;height:46px;border-radius:15px}
+.top h1{font-size:16px;font-weight:700}
+.top p{font-size:12.5px;margin-top:2px}
+.swb{width:46px;height:46px;border-radius:15px}
+/* cards */
+.card{padding:18px;margin-bottom:14px;border:1px solid var(--bd);box-shadow:var(--sh);border-radius:var(--r)}
+.ct,.sec{font-size:17px;font-weight:700;margin:0 0 14px}
+/* section titles: big, bold, dark, with room around them */
+.shd{margin:26px 4px 14px}.shd h3{font-size:19px;font-weight:700}.shd b{font-size:15px;font-weight:600}
+.sttl{font-size:18px!important;font-weight:700!important;color:var(--ink)!important;margin:26px 4px 14px!important}
+.note{font-size:13px;line-height:1.7;color:var(--mut);margin:0 4px 14px}
+.mut{font-size:14px;line-height:1.6}
+/* buttons: one style family, comfortable padding, never cramped */
+.btn{min-height:52px;padding:0 18px;border-radius:16px;font-size:15px;font-weight:600;gap:8px;line-height:1.35;white-space:normal;background:var(--soft);color:var(--acc)}
+.btn svg{flex:none}
+.btn.pri,.btn.nv,.btn.grn{background:var(--acc);color:#fff}
+.btn.red,.btn.soft{background:var(--rbg);color:var(--red)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px;border-radius:14px}
+.acts2,.acts3,.g2.btns{gap:12px;margin-top:14px}
+.acts2 .btn,.acts3 .btn{padding:0 12px}
+.g2{gap:0 12px}
+/* fields */
+label{font-size:14px;font-weight:500;color:var(--ink);margin:16px 2px 8px}
+input,select,textarea{min-height:52px;border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--soft2);font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);background:var(--card);outline:none}
+.err{font-size:13px;margin:6px 2px 0}
+.search input{min-height:54px;border-radius:18px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.search svg{top:18px}
+/* chips */
+.chips{gap:8px;padding:2px 2px 10px;margin-bottom:8px}
+.chip{padding:9px 16px;font-size:14px;font-weight:500;box-shadow:none;border:1px solid var(--bd);background:var(--card);line-height:1.3}
+.chip.on{border-color:var(--acc)}
+.chip .c{opacity:.55;margin-inline-start:6px}
+/* tags: small, soft */
+.tag{padding:3px 11px;font-size:12px;font-weight:500}
+/* hero (blue card) */
+.hero{border-radius:26px;padding:22px 20px;margin-bottom:6px}
+.hero small{font-size:14px;opacity:.85}
+.hero .big{font-size:32px;font-weight:700;margin:6px 0 4px}
+.hero .two{gap:12px;margin-top:16px}.hero .two div{border-radius:18px;padding:12px 14px}
+.hero .two b{font-size:19px;font-weight:700}
+/* quick round actions, like the bank's */
+.qa{gap:10px;margin:22px 0 6px}
+.qa i{width:62px;height:62px;margin-bottom:9px;box-shadow:0 3px 14px rgba(25,40,80,.07);border:0}
+.qa button{font-size:13.5px;font-weight:500}
+.big4{gap:12px;margin:20px 0 6px}.big4 button{min-height:72px;font-size:15px;border-radius:20px;padding:14px}
+/* money strip inside cards */
+.money{border-radius:16px;padding:12px 6px;margin-top:14px;background:var(--soft2)}
+.money small{font-size:12.5px;margin-bottom:2px}.money b{font-size:17px;font-weight:700}
+.money b.grn{color:var(--ink)}
+.prog{height:6px;margin-top:12px}
+/* job card */
+.jt{gap:14px}.jt b{font-size:16.5px;font-weight:700}.jt small{font-size:13px;margin-top:2px}
+.ic{width:50px;height:50px;border-radius:16px}
+/* LISTS: every row is its own white card with space between, like the bank's lists */
+.rows{display:grid;gap:12px;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible;margin-bottom:14px}
+.rw{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);border-radius:20px;padding:15px 16px;gap:14px;min-height:78px}
+.rw+.rw,.sect+.sect{border-top:1px solid var(--bd)}
+.rw .ic{width:52px;height:52px;border-radius:16px}
+.rw b{font-size:16px;font-weight:600;line-height:1.4}.rw small{font-size:13px;line-height:1.5;margin-top:2px}
+.rw .am{font-size:16px;font-weight:700;color:var(--ink)}.rw .am.grn{color:var(--ink)}
+.rw .am .grn,.rw .am span.grn{color:var(--ink)}
+.sect{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);border-radius:20px;overflow:hidden}
+.sect>.rw{border:0;box-shadow:none;border-radius:0;background:none}
+.sect.open>.rw{border-bottom:1px solid var(--line)}
+.sbody{padding:16px}
+.chev{color:light-dark(#a7aebc,#6b7383)}
+/* simple rows inside cards */
+.li{padding:13px 0;gap:10px}.li b{font-weight:600}
+/* totals & stat cards */
+.dsum{padding:20px;border-radius:var(--r)}
+.dsum b{font-size:24px}
+.kpis,.stgrid{gap:12px;margin-bottom:14px}
+.kpi{padding:16px;border-radius:20px}.kpi small{font-size:13px}.kpi b{font-size:20px;margin-top:6px}
+.stgrid .stv.grn,.stgrid .stv.or,.kpi b.or{color:var(--ink)}
+.stt{margin-top:12px}.stv{font-size:20px;margin-top:4px}
+.hb2{gap:12px}.hero.hb{padding:16px;border-radius:22px}.hero.hb .big{font-size:24px;margin:6px 0 2px}
+.seg{gap:8px}.seg .chip{border:0;padding:11px 0}
+.stnav{gap:10px;margin-top:14px}.stnav .btn{min-height:48px;padding:0 14px}
+/* banners */
+.banner{border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.6;gap:10px}
+/* sheets & dialogs */
+.shh{padding:calc(12px + env(safe-area-inset-top)) 0 12px;box-shadow:none;border-bottom:1px solid var(--line)}
+.shh h2{font-size:17px;font-weight:700}
+.shb{padding-top:18px}
+.dlg{padding:24px 18px calc(20px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0}
+@media(min-width:600px){.dlg{border-radius:28px}}
+.dlg h3{font-size:19px;font-weight:700;margin-bottom:8px;line-height:1.4}
+.dlg .acts{gap:12px;margin-top:20px}
+#toast div{border-radius:16px;padding:12px 18px;font-size:14.5px}
+/* bottom bar */
+.bn{box-shadow:0 -2px 16px rgba(25,40,80,.05);border-top:1px solid var(--line)}
+.bn button{font-size:12px;gap:4px;min-height:64px;padding-top:10px}
+.bn button.on::before{width:40px;height:3px}
+/* floating + */
+.fab{width:60px;height:60px;border-radius:20px;font-size:30px;box-shadow:0 8px 24px rgba(25,40,80,.22)}
+/* thumbnails */
+.thumbs{gap:10px}.th{border-radius:16px}
+/* paper receipt */
+.ppr{padding:16px 12px;border-radius:var(--r)}
+.pvt{font-size:19px}
+/* radio pills */
+.rad{gap:8px}.rad label{padding:9px 15px;font-size:14px;border-color:var(--bd)}
+/* settings look pickers */
+.lay,.sw{gap:10px}.lay button,.sw button{border-radius:18px;border-width:1.5px}
+/* business picker */
+.pkh{padding:calc(36px + env(safe-area-inset-top)) 0 58px;border-radius:0 0 30px 30px}
+.pkh h2{font-size:28px}
+.bz{gap:14px}.bz h3{font-size:17px}
+/* ---- alignment fixes v17: same space under the top bar as between cards; nothing touches or leaves a card ---- */
+main#view{padding-top:18px;padding-bottom:10px}
+/* totals card: label on top, big amount under it (like a bank balance card) — it can never be pushed out */
+.dsum{flex-direction:column;align-items:stretch;gap:6px;padding:20px}
+.dsum span{font-size:15px}.dsum b{font-size:26px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+/* small boxes inside cards (total / paid / remaining): room on both sides */
+.money{padding:12px 4px}
+.money>div{padding:0 8px;min-width:0}
+.money small{font-size:12px;line-height:1.35}
+.money b{font-size:16px;overflow-wrap:anywhere;line-height:1.35}
+/* quick round actions: labels with room, wrap neatly if the screen is narrow */
+.qa{gap:6px}.qa button{padding:0 4px;font-size:13px;line-height:1.35}
+.big4 button{line-height:1.35}
+/* bottom bar labels */
+.bn button{font-size:11.5px;padding:10px 3px 9px;line-height:1.3}
+/* any number at the end of a row may wrap rather than overflow on very small screens */
+.rw .am{max-width:42%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.kpi b,.stv,.hero .big,.hero .two b{overflow-wrap:anywhere}
+/* hero inner boxes */
+.hero .two div{padding:12px 16px}
+/* same 14px everywhere: under the top bar, between cards, at the top of every page */
+main#view{padding-top:14px}.shb{padding-top:14px}
+#view>.sttl:first-child,.shb>.sttl:first-child,#view>.shd:first-child,.shb>.shd:first-child,#view>.note:first-child{margin-top:0!important}
+.hero{margin-bottom:14px}.qa{margin-top:10px}.big4{margin-top:4px}
+@media(max-width:350px){.bn button{font-size:10.5px}.qa button{font-size:12px}.wrap{padding-left:14px;padding-right:14px}}
+/* name + status tag on one line, details get the full width under it */
+.jtn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jtn b{flex:1;min-width:0}.jtn .tag{flex:none}
+.jt{align-items:flex-start}.jt .ic{margin-top:2px}
+/* top bar: one tidy line each */
+.top .tt{min-width:0}.top h1,.top p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{font-size:15.5px}
+/* quick actions: icons all on one line even when a label wraps */
+.qa{align-items:start}.qa button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.qa i{margin:0 0 9px}
+/* colour only where it means something: debts and losses stay red, ordinary amounts are dark */
+.stgrid .stv.red{color:var(--ink)}.stgrid [data-v=cash] .stv.red{color:var(--red)}
+[data-lp=exp] .am,[data-lp=exp] .am.red{color:var(--ink)}
+.jt .tag{font-size:11.5px;padding:3px 10px}
+
+/* ---- v18 text rhythm: lines that wrap get proper breathing room (Arabic letters are tall) ---- */
+body{line-height:1.7}
+h1,h2,h3,.ct,.sec,.shd h3,.sttl,.dlg h3{line-height:1.5;text-wrap:balance}
+p,.note,.mut,.jd,.banner,.keybox,small{text-wrap:pretty}
+/* list cards: title + description */
+.rw{align-items:center}
+.rw .tx{display:flex;flex-direction:column;gap:5px;padding:2px 0}
+.rw b{line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.rw small{line-height:1.6;margin-top:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rw .am{flex:none;max-width:34%;line-height:1.4;padding-inline-start:6px}
+.rw .am small{display:block;-webkit-line-clamp:unset;margin-top:3px}
+/* job / customer cards */
+.jt .tx{display:flex;flex-direction:column;gap:5px}
+.jt b,.jtn b{line-height:1.5}
+.jt small{line-height:1.6;margin-top:0}
+.jd{line-height:1.75;margin-top:12px}
+/* collapsible section headers inside cards */
+.sect>.rw .tx{gap:5px}
+/* settings / small rows */
+.li{line-height:1.6;align-items:center}
+.li .mut,.li small{line-height:1.6;display:block;margin-top:3px}
+.mut{line-height:1.65}.note{line-height:1.75}
+label{line-height:1.5}
+/* cards with label + big number */
+.kpi small,.stt,.stsub,.cmpx,.hero small,.money small{line-height:1.5}
+.kpi b,.stv{line-height:1.35}
+.dsum span{line-height:1.6}
+/* buttons and chips: if a label wraps, the two lines still look tidy */
+.btn{line-height:1.45;padding-top:6px;padding-bottom:6px}
+.chip,.tag{line-height:1.45}
+.qa button,.big4 button,.bn button{line-height:1.4}
+/* banners and info boxes */
+.banner,.keybox{line-height:1.75}
+/* text you type */
+input,select{line-height:1.5}
+textarea{line-height:1.75}
+/* customer / worker / supplier list rows inside cards */
+.li .sp b{line-height:1.55}
+.dlg p.mut{line-height:1.75;margin:4px 0 0}
+
+/* job cards: full-width name, status tag leads the details line */
+.jtm .tag{vertical-align:1px;margin-inline-end:4px}
+.jt b{text-wrap:balance}
+/* list rows: smaller icon box gives the text more room */
+.rw .ic{width:46px;height:46px;border-radius:14px}
+.rw{gap:12px;padding:14px 14px}
+.rw .am{max-width:30%}
+/* two buttons side by side: keep each label on one line */
+.g2 .btn,.acts2 .btn{padding:6px 10px;font-size:14.5px;gap:6px}
+.g2 .btn svg,.acts2 .btn svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -395,7 +610,8 @@ const GATE=(st,circ)=>`<path d="M140 404 V230 A116 116 0 0 1 372 230 V404" fill=
 /* ---------- storage (IndexedDB, memory fallback) ---------- */
 const mem={kv:{},img:{}};
 let idb=null,persisted=false;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('workshop-app',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('img')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const openDB1=()=>new Promise(res=>{try{const r=indexedDB.open('workshop-app',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('img')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const openDB=async()=>{for(let i=0;i<2;i++){const db=await Promise.race([openDB1(),new Promise(r=>setTimeout(()=>r('slow'),4000))]);if(db!=='slow')return db}return null};
 const dbGet=(st,k)=>new Promise(res=>{if(!idb)return res(mem[st][k]);try{const r=idb.transaction(st).objectStore(st).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(undefined)}catch(e){res(mem[st][k])}});
 const dbPut=(st,k,v)=>new Promise(res=>{mem[st][k]=v;if(!idb)return res();try{const t=idb.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=res;t.onerror=res;t.onabort=res}catch(e){res()}});
 const dbDel=(st,k)=>new Promise(res=>{delete mem[st][k];if(!idb)return res();try{const t=idb.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=res;t.onerror=res}catch(e){res()}});
@@ -629,7 +845,7 @@ const CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="n
 function jobCard(j){
  const p=paid(j),r=rem(j),tot=num(j.total),pct=tot?Math.min(100,p/tot*100):0,q=j.status==='q';
  return `<div class="card jc lp" data-act="openJob" data-id="${j.id}" data-lp="job" tabindex="0" role="button">
-  <div class="jt"><div class="ic">${ICJ}</div><div class="tx"><b>${esc(j.customer)}</b><small>${jobNo(j)?jobNo(j)+' · ':''}${esc(j.type)} · ${niceS(j.date)}${j.due&&open(j)?' · التسليم '+niceS(j.due):''}</small></div>${jobTag(j)}</div>
+  <div class="jt"><div class="ic">${ICJ}</div><div class="tx"><b>${esc(j.customer)}</b><small class="jtm">${jobTag(j)} ${jobNo(j)?jobNo(j)+' · ':''}${esc(j.type)} · ${niceS(j.date)}${j.due&&open(j)?' · التسليم '+niceS(j.due):''}</small></div></div>
   ${q?`<div class="money" style="grid-template-columns:1fr"><div><small>قيمة العرض</small><b>${fm(tot)}</b></div></div>`:
   `<div class="money"><div><small>الإجمالي</small><b>${fm(tot)}</b></div><div><small>المدفوع</small><b class="grn">${fm(p)}</b></div><div><small>المتبقي</small><b class="${r?'red':'grn'}">${fm(r)}</b></div></div>
   <div class="prog"><i style="width:${pct}%"></i></div>`}</div>`;
@@ -755,7 +971,7 @@ function jobDetail(id){
  return {title:'تفاصيل العمل',body:`
  ${q?`<div class="banner">هذا عرض سعر — لم يُؤكد بعد، ولا يُحسب ديناً.<span class="sp"></span><button class="btn sm pri" data-act="quoteOk" data-id="${j.id}">تأكيد وتحويله إلى عمل</button></div>`:''}
  <div class="card">
-  <div class="jt"><div class="ic">${ICJ}</div><div class="tx"><b style="font-size:18px">${esc(j.customer)}</b><small>${jobNo(j)?jobNo(j)+' · ':''}${esc(j.type)} · ${nice(j.date)}</small></div>${jobTag(j)}</div>
+  <div class="jt"><div class="ic">${ICJ}</div><div class="tx"><b style="font-size:18px">${esc(j.customer)}</b><small class="jtm">${jobTag(j)} ${jobNo(j)?jobNo(j)+' · ':''}${esc(j.type)} · ${nice(j.date)}</small></div></div>
   ${j.due?`<p class="mut" style="margin:10px 0 0">موعد التسليم: <b style="color:var(--ink)">${dayName(j.due)} ${nice(j.due)}</b></p>`:''}
   ${j.details?`<p class="jd" style="white-space:pre-wrap">${esc(j.details)}</p>`:''}
   ${q?`<div class="money" style="grid-template-columns:1fr"><div><small>قيمة العرض</small><b>${fm(tot)}</b></div></div>`:`<div class="money"><div><small>الإجمالي</small><b>${fm(tot)}</b></div><div><small>المدفوع</small><b class="grn">${fm(p)}</b></div><div><small>المتبقي</small><b class="${r?'red':'grn'}">${fm(r)}</b></div></div>
@@ -770,14 +986,14 @@ function jobDetail(id){
    `${thumbs?`<div class="thumbs" style="margin-bottom:10px">${thumbs}</div>`:''}
     ${unread?`<button class="btn pri full" style="margin-bottom:10px" data-act="readAll" data-id="${j.id}">${icon.scan} قراءة كل الفواتير غير المقروءة (${unread})</button>`:''}
     <div class="g2"><button class="btn pri" data-act="pick" data-k="rc" data-id="${j.id}" data-v="cam">${icon.cam} تصوير فاتورة</button><button class="btn" data-act="pick" data-k="rc" data-id="${j.id}" data-v="gal">${icon.img} من المعرض</button></div>
-    <button class="btn full" style="margin-top:10px" data-act="addRcManual" data-id="${j.id}">${icon.edit} كتابة المواد يدوياً (مثل فاتورة المورد)</button>`)}
+    <button class="btn full" style="margin-top:10px" data-act="addRcManual" data-id="${j.id}">${icon.edit} كتابة المواد يدوياً</button>`)}
  </div>
 
  <p class="sttl">الزبون والفلوس</p>
  <div class="rows">
   ${sect('inv',icon.share,q?'عرض السعر للزبون':'فاتورة الزبون','إرسالها كصورة على واتساب أو طباعتها','',
-   `<div class="acts2" style="margin-top:0"><button class="btn pri" data-act="invImg" data-id="${j.id}">${icon.share} ${q?'العرض':'الفاتورة'} كصورة</button><button class="btn" data-act="invPrint" data-id="${j.id}">${icon.print} طباعة / PDF</button></div>
-    <div class="acts2">${j.phone?`<a class="btn" target="_blank" rel="noopener" href="${waLink(j.phone,invoiceText(j))}">${icon.wa} كنص على واتساب</a>`:''}<button class="btn" data-act="copyInv" data-id="${j.id}" ${j.phone?'':'style="grid-column:1/-1"'}>${icon.copy} نسخ نص الفاتورة</button></div>`)}
+   `<div class="acts2" style="margin-top:0"><button class="btn pri" data-act="invImg" data-id="${j.id}">${icon.share} إرسال كصورة</button><button class="btn" data-act="invPrint" data-id="${j.id}">${icon.print} طباعة</button></div>
+    <div class="acts2">${j.phone?`<a class="btn" target="_blank" rel="noopener" href="${waLink(j.phone,invoiceText(j))}">${icon.wa} واتساب</a>`:''}<button class="btn" data-act="copyInv" data-id="${j.id}" ${j.phone?'':'style="grid-column:1/-1"'}>${icon.copy} نسخ النص</button></div>`)}
   ${q?'':sect('pay',SIC.pay,'الدفعات المستلمة',pays.length?pays.length+(pays.length===1?' دفعة':' دفعات')+' · آخرها '+niceS(pays[pays.length-1].date):'لا توجد دفعات بعد',`<span class="grn">${fm(p)}</span>`,
    `${pays.map(x=>`<div class="li lp" data-lp="pay" data-id="${j.id}" data-p="${x.id}"><div class="sp"><b>${dn(num(x.amount))}</b><div class="mut">${dayName(x.date)} ${nice(x.date)}${x.note?' • '+esc(x.note):''}</div></div><button class="x" data-act="editPay" data-id="${j.id}" data-p="${x.id}" aria-label="تعديل الدفعة">${icon.edit}</button><button class="x" data-act="delPay" data-id="${j.id}" data-p="${x.id}" aria-label="حذف الدفعة">${icon.trash}</button></div>`).join('')}
     ${r>0?`<button class="btn grn full" style="margin-top:8px" data-act="addPay" data-id="${j.id}">+ تسديد دفعة</button>`:''}`)}
@@ -795,7 +1011,7 @@ function jobDetail(id){
     <div class="br"><span>تكلفة المواد</span><div class="tr"><i style="width:${tot?Math.min(100,m/tot*100):0}%"></i></div><b>${fm(m)}</b></div>
     <div class="br"><span>أجور العمال</span><div class="tr"><i style="width:${tot?Math.min(100,w/tot*100):0}%"></i></div><b>${fm(w)}</b></div></div>
     <div class="row" style="margin-top:8px;font-size:17px;font-weight:700"><span class="sp">صافي الربح</span><span class="${pr>=0?'grn':'red'}">${dn(pr)}</span></div>
-    <button class="btn full" style="margin-top:10px;background:var(--soft2);color:var(--ink)" data-act="intReport" data-id="${j.id}">${LOCK} تقرير داخلي للمالك — PDF</button>`)}
+    <button class="btn full" style="margin-top:10px;background:var(--soft2);color:var(--ink)" data-act="intReport" data-id="${j.id}">${LOCK} تقرير داخلي للمالك</button>`)}
   ${sect('nt',SIC.nt,'ملاحظات',j.notes?esc(j.notes.slice(0,40))+(j.notes.length>40?'…':''):'لا توجد ملاحظات','',
    `<textarea id="jn" data-act="notes" data-id="${j.id}" placeholder="أي ملاحظات عن هذا العمل" aria-label="ملاحظات">${esc(j.notes)}</textarea>`)}
   ${sect('more',SIC.more,'إدارة العمل','الحالة، تعديل البيانات، الاتصال أو الحذف','',
@@ -920,18 +1136,133 @@ function cleanForOcr(c){
  for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=t*hist[t];const mB=sB/wB,mF=(all-sB)/wF,vv=wB*wF*(mB-mF)**2;if(vv>best){best=vv;th=t}}
  for(let i=0;i<n;i++){const o=v[i]>th?255:0;p[i*4]=p[i*4+1]=p[i*4+2]=o;p[i*4+3]=255}
  g.putImageData(d,0,0);return c}
+let tessE=null,tessEP=null;
 async function tesseract(src,onMsg){
  ocrMsg=onMsg;
  if(!window.Tesseract){onMsg('تحميل أداة القراءة (أول مرة فقط)…');await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js')}
- /* Arabic model only: the English model turned Arabic words into Latin letters. The Arabic model still reads 0-9. */
- if(!tessW){tessP=tessP||Tesseract.createWorker('ara',1,{logger:m=>{if(m.status==='recognizing text')ocrMsg('جاري القراءة… '+Math.round(m.progress*100)+'%');else if(/load/.test(m.status))ocrMsg('تحميل لغة القراءة… '+Math.round((m.progress||0)*100)+'%')}});
-  tessW=await tessP;await tessW.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'})}
+ const log=lbl=>m=>{if(m.status==='recognizing text')ocrMsg(lbl+' '+Math.round(m.progress*100)+'%');else if(/load/.test(m.status))ocrMsg('تحميل لغة القراءة (أول مرة فقط)… '+Math.round((m.progress||0)*100)+'%')};
+ /* Arabic model for the names (the English model turns Arabic words into Latin letters) */
+ if(!tessW){tessP=tessP||Tesseract.createWorker('ara',1,{logger:log('قراءة أسماء المواد…')});tessW=await tessP;await tessW.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'})}
+ /* English model for the numbers (108.000, 1,628.000) and English words (PVC…) — it reads digits far better */
+ if(!tessE){tessEP=tessEP||Tesseract.createWorker('eng',1,{logger:log('قراءة الأرقام والأسعار…')});tessE=await tessEP;await tessE.setParameters({tessedit_pageseg_mode:'11'})}
  onMsg('تجهيز الصورة…');await new Promise(r=>setTimeout(r,30));
- const r=await tessW.recognize(cleanForOcr(await toCanvas(src,2400)));
- /* rebuild lines word by word so numbers stay apart ("45 270", not "45270") */
- const lines=(r.data.lines||[]).map(l=>(l.words||[]).map(w=>w.text).join(' ').trim()).filter(l=>/[\p{L}\d]/u.test(l)&&l.replace(/\s/g,'').length>1);
- return lines.length?lines.join('\n'):(r.data.text||'');
+ const c=cleanForOcr(await toCanvas(src,2400));
+ const words=r=>{const o=[];(r.data.lines||[]).forEach((l,li)=>(l.words||[]).forEach(w=>o.push({t:w.text,x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1,line:li})));return o};
+ const ra=await tessW.recognize(c),rb=await tessE.recognize(c);
+ const lines=(ra.data.lines||[]).map(l=>({t:(l.words||[]).map(w=>w.text).join(' ').trim(),y:(l.bbox.y0+l.bbox.y1)/2})).filter(l=>/[\p{L}\d]/u.test(l.t)&&l.t.replace(/\s/g,'').length>1);
+ return{text:lines.map(l=>l.t).join('\n'),A:words(ra),B:words(rb),W:c.width,H:c.height,lines};
 }
+/* ---- offline receipt understanding: rebuild the table from where each word sits on the page ---- */
+/* ---- offline receipt understanding: rebuild the table from word positions ----
+   A = Arabic pass (names), B = English pass (numbers + English words). Each: [{t,x0,x1,y0,y1,line}] */
+function readTable(A,B,W,H){
+ const yc=w=>(w.y0+w.y1)/2,xc=w=>(w.x0+w.x1)/2,AR=/[\u0600-\u06FF]/,LAT=/[A-Za-z]{2,}/;
+ const isMoney=t=>/^\d{1,3}(,\d{3})+(\.\d{1,3})?$|^\d+\.\d{2,3}$/.test(t);
+ const val=t=>parseFloat(t.replace(/,/g,''));
+ let M=B.filter(w=>isMoney(w.t)).map(w=>({...w,v:val(w.t),y:yc(w),x:xc(w)}));
+ if(M.length<3)return null;
+ /* columns of money values */
+ M.sort((a,b)=>a.x-b.x);const cols=[];M.forEach(m=>{const c=cols[cols.length-1];if(c&&m.x-c.xs[c.xs.length-1]<W*.03){c.m.push(m);c.xs.push(m.x)}else cols.push({m:[m],xs:[m.x]})});
+ const big=cols.filter(c=>c.m.length>=2).sort((a,b)=>b.m.length-a.m.length);if(!big.length)return null;
+ let totC,priC=null;
+ if(big.length>=2){const[a,b]=big;const sa=a.m.reduce((s,m)=>s+m.v,0),sb=b.m.reduce((s,m)=>s+m.v,0);if(sa>=sb){totC=a;priC=b}else{totC=b;priC=a}}else totC=big[0];
+ const colX=c=>c.xs.reduce((s,x)=>s+x,0)/c.xs.length;
+ /* photo tilt: compare the height of each total with its unit price on the same row, then straighten every word */
+ if(priC){const dx=colX(priC)-colX(totC),ks=[];totC.m.forEach(t=>{let b=null,bd=H*.02;priC.m.forEach(p=>{const d=Math.abs(p.y-t.y);if(d<bd){bd=d;b=p}});if(b)ks.push((b.y-t.y)/dx)});
+  ks.sort((a,b)=>a-b);const k=ks.length>=3?ks[Math.floor(ks.length/2)]:0,xR=colX(totC);
+  if(Math.abs(k)>0.002&&Math.abs(k)<0.1){const fix=w=>{const d=-k*(xc(w)-xR);w.y0+=d;w.y1+=d};A.forEach(fix);B.forEach(fix);M.forEach(m=>{m.y=yc(m)})}}
+ /* typical row height */
+ const ys=totC.m.map(m=>m.y).sort((a,b)=>a-b);const gaps=ys.slice(1).map((y,i)=>y-ys[i]).filter(g=>g>8).sort((a,b)=>a-b);
+ const gap=gaps.length?gaps[Math.floor(gaps.length/2)]:H*.02;
+ /* small whole numbers that may be quantities (grey quantity column is often read poorly) */
+ const QN=B.filter(w=>/^\d{1,4}(\.\d{1,2})?$/.test(w.t)).map(w=>({v:val(w.t),y:yc(w),x:xc(w)}));
+ const rows=[],usedP=new Set();
+ const near=(list,y,tol)=>{let best=null,bd=tol;list.forEach(m=>{const d=Math.abs(m.y-y);if(d<bd){bd=d;best=m}});return best};
+ totC.m.forEach(t=>{const p=priC?near(priC.m.filter(m=>!usedP.has(m)),t.y,gap*.7):null;if(p)usedP.add(p);rows.push({y:t.y,tot:t.v,pri:p?p.v:null})});
+ if(priC)priC.m.filter(m=>!usedP.has(m)).forEach(p=>rows.push({y:p.y,tot:null,pri:p.v}));
+ const lo=Math.min(colX(totC),priC?colX(priC):1e9),hi=Math.max(colX(totC),priC?colX(priC):-1e9);
+ rows.forEach(r=>{
+  /* a quantity read on the same row, not inside the money columns */
+  const qs=QN.filter(q=>Math.abs(q.y-r.y)<gap*.6&&((q.x<lo-W*.04&&q.x>lo-W*.16)||(q.x>hi+W*.04&&q.x<hi+W*.16))&&q.v>0&&q.v<100000);
+  let qty=null;
+  if(r.tot!=null&&r.pri){const k=r.tot/r.pri;qty=Math.abs(k-Math.round(k))<.02+.002*k?Math.round(k):Math.round(k*100)/100}
+  else{const q=qs.sort((a,b)=>Math.abs(a.y-r.y)-Math.abs(b.y-r.y))[0];qty=q?q.v:1;r.est=!q;
+   if(r.pri==null)r.pri=Math.round(r.tot/qty*1000)/1000;if(r.tot==null)r.tot=Math.round(r.pri*qty*1000)/1000}
+  if(!(qty>0))qty=1;r.qty=qty});
+ rows.sort((a,b)=>a.y-b.y);
+ /* drop rows below the table that are really totals (e.g. invoice value / balance lines) */
+ let items=rows.slice();const sumAll=()=>items.reduce((s,r)=>s+r.tot,0);
+ while(items.length>1){const last=items[items.length-1],rest=items.slice(0,-1).reduce((s,r)=>s+r.tot,0);if(last.qty===1&&Math.abs(last.tot-rest)<0.01*rest+0.5){items.pop()}else break}
+ if(items.length<2)return null;
+ const top=items[0].y-gap*1.6,bot=items[items.length-1].y+gap*.5;
+ /* names: words of the Arabic pass between the rows, outside the number columns; English words come from the English pass */
+ const mL=lo-W*.05,mR=hi+W*.05;
+ const qCol=QN.filter(q=>q.y>top&&q.y<bot&&(q.x<mL||q.x>mR));let qxL=mL,qxR=mR;
+ if(qCol.length>=3){const xs=qCol.map(q=>q.x).sort((a,b)=>a-b);/* quantity column sits right next to the money columns */ const nearR=xs.filter(x=>x>mR&&x<mR+W*.12),nearL=xs.filter(x=>x<mL&&x>mL-W*.12);if(nearR.length>=2)qxR=Math.max(...nearR)+W*.03;if(nearL.length>=2)qxL=Math.min(...nearL)-W*.03}
+ const inNums=w=>{const x=xc(w);return x>qxL&&x<qxR};
+ const Bl=B.filter(w=>LAT.test(w.t)&&!AR.test(w.t));
+ const pick=w=>{if(AR.test(w.t))return w.t;const o=Bl.find(b=>Math.min(b.x1,w.x1)-Math.max(b.x0,w.x0)>.4*Math.min(b.x1-b.x0,w.x1-w.x0)&&Math.abs(yc(b)-yc(w))<gap*.5);return o?o.t:w.t};
+ items.forEach(r=>r.words=[]);
+ const zone=A.filter(w=>{const y=yc(w);return y>=top&&y<=bot+gap*.3&&!inNums(w)});
+ /* row-number column: small numbers lined up at the far side of the names */
+ const far=hi<W/2?1:-1,nmX=zone.filter(w=>AR.test(w.t)).map(xc);const edge=nmX.length?(far>0?Math.max(...nmX):Math.min(...nmX)):0;
+ const rn=B.filter(w=>/^\d{1,3}[.\-)]?$/.test(w.t)&&yc(w)>top&&yc(w)<bot).map(xc).filter(x=>far>0?x>edge-W*.06:x<edge+W*.06);
+ let rnL=1e9,rnR=-1e9;if(rn.length>=3){const xs=rn.sort((a,b)=>a-b),mid=xs[Math.floor(xs.length/2)];rnL=mid-W*.03;rnR=mid+W*.03}
+ const words=zone.filter(w=>{const x=xc(w);return !(x>rnL&&x<rnR&&/^[\d.\-|)]{1,4}$/.test(w.t))});
+ /* names may be printed level with their numbers or a bit above/below: find the offset that lines them up best */
+ const ly=[...new Set(words.map(w=>w.line))].map(li=>{const ws=words.filter(w=>w.line===li);return ws.reduce((a,w)=>a+yc(w),0)/ws.length});
+ let dBest=0,cBest=1e18;for(let d=-.6*gap;d<=1.0*gap;d+=gap/20){let c=0;ly.forEach(y=>{c+=Math.min(...items.map(r=>Math.abs(y+d-r.y)))});c+=Math.abs(d)*.05*ly.length;if(c<cBest){cBest=c;dBest=d}}
+ words.forEach(w=>{const y=yc(w)+dBest;let r=null,bd=gap*.75;items.forEach(it=>{const dd=Math.abs(it.y-y);if(dd<bd){bd=dd;r=it}});if(r)r.words.push({...w,t:pick(w)})});
+ /* clean a name: keep Arabic words, English words, sizes and model numbers; drop codes, row numbers and misread junk */
+ const okTok=t=>{
+  if(/(.)\1{2,}/.test(t))return false;                                    // "ااا", "ييي": misread
+  const ar=AR.test(t),lat=/[A-Za-z]/.test(t),dig=/\d/.test(t);
+  if(ar&&dig&&!/^\d+(سم|مم|م|ملم|كغ|كيلو)$/.test(t))return false;        // Arabic glued to digits: junk
+  if(ar)return !(t.replace(/[^\u0600-\u06FF]/g,'').length===1&&t!=='و');
+  if(lat)return t.replace(/[^A-Za-z0-9]/g,'').length>=3&&/^[\[\(]?[A-Za-z][A-Za-z0-9\-]*[\]\)]?\.?$/.test(t);
+  if(/^\d{5,}$/.test(t)||t==='0')return false;                            // codes / stray zero
+  if(/^0\d$/.test(t))return false;
+  return /^\d+(?:[.,×xX*\/]\d+)*$|^\(-?\d+-?\)$/.test(t);                // 9104, 40×40, (3), (60-)
+ };
+ const out=items.map(r=>{let ws=r.words.map(w=>w.t.replace(/[\u200e\u200f“”"]/g,'').trim()).filter(Boolean);
+  ws=ws.map(t=>/[A-Za-z]/.test(t)&&!AR.test(t)?t.replace(/^[\[\(.\-]+|[\]\).,\-]+$/g,''):t).filter(okTok);
+  while(ws.length>1&&/^\d{1,3}$/.test(ws[0]))ws.shift();                    // row number at the start
+  while(ws.length>1&&/^\d{1,2}$/.test(ws[ws.length-1]))ws.pop();
+  ws=ws.filter((t,i)=>t!==ws[i-1]);
+  const name=ws.join(' ').replace(/\s+/g,' ').trim();
+  return{name,qty:r.qty,unit:'',price:r.pri,lineTotal:r.tot,est:r.est}});
+ /* invoice total: the biggest money value under the table, if it fits the items */
+ const s=out.reduce((a,i)=>a+i.lineTotal,0);
+ /* a dot misread as a comma ("1,628,000" for 1,628.000) is also tried */
+ const below=[];M.filter(m=>m.y>bot).forEach(m=>{below.push(m.v);if(/,\d{3},\d{3}$/.test(m.t))below.push(m.v/1000)});const fit=below.filter(v=>v>=s*.5&&v<=s*2);
+ const total=fit.length?Math.max(...fit):0;
+ const est=out.filter(i=>i.est);
+ if(total&&est.length===1){const e=est[0],rest=out.filter(i=>i!==e).reduce((a,i)=>a+i.lineTotal,0),left=Math.round((total-rest)*1000)/1000;
+  if(left>0&&e.price>0){const k=left/e.price;if(Math.abs(k-Math.round(k))<.01&&Math.round(k)>=1){e.qty=Math.round(k);e.lineTotal=left}}}
+ return{items:out,total,top,bot,gap};
+}
+/* supplier and date from the Arabic text lines (top part of the page) */
+function headInfo(lines,top){
+ let supplier='',date='';
+ const above=lines.filter(l=>l.y<top);
+ const co=above.find(l=>/(شركة|مؤسسة|محل|مصنع|معرض|مخازن|مكتب|ورشة|مستودع)/.test(l.t)&&!/(الزبون|العميل|السيد)/.test(l.t));
+ if(co)supplier=co.t.replace(/[|:]/g,' ').replace(/\d+/g,' ').replace(/\s+/g,' ').trim();
+ const p2=n=>String(n).padStart(2,'0'),dates=[];
+ lines.forEach(l=>{const re=/(\d{1,4})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/g;let m;while((m=re.exec(l.t))){const[a,b,c]=[m[1],m[2],m[3]];let d='';if(a.length===4)d=`${a}-${p2(+b)}-${p2(+c)}`;else if(c.length===4)d=`${c}-${p2(+b)}-${p2(+a)}`;
+  if(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d))dates.push({d,due:/(السداد|سداد|الاستحقاق|استحقاق)/.test(l.t),lbl:/(التاريخ|تاريخ الفاتورة)/.test(l.t)&&!/(السداد|سداد|استحقاق|طباعة)/.test(l.t)})}});
+ const lab=dates.find(x=>x.lbl);
+ if(lab)date=lab.d;else{const cnt={};dates.filter(x=>!x.due).forEach(x=>cnt[x.d]=(cnt[x.d]||0)+1);const all=Object.keys(cnt).length?cnt:dates.reduce((o,x)=>(o[x.d]=(o[x.d]||0)+1,o),{});
+  date=Object.keys(all).sort((a,b)=>all[b]-all[a]||a.localeCompare(b))[0]||''}
+ return{supplier,date};
+}
+
+
+const UNITS=['لوح','عود','متر','م','كيلو','كغ','كجم','قطعة','حبة','علبة','كرتونة','لفة','طن','pcs','kg','m'];
+const splitUnit=name=>{for(const u of UNITS){const re=new RegExp('(^|\\s)'+u+'(\\s|$)');if(re.test(name))return{name:name.replace(re,' ').replace(/\s+/g,' ').trim(),unit:u}}return{name,unit:''}};
+function readOffline(o){
+ try{const t=readTable(o.A,o.B,o.W,o.H);if(t&&t.items.length>=2){const h=headInfo(o.lines,t.top);
+  return{supplier:h.supplier,date:h.date,total:t.total,items:t.items.map(i=>{const u=splitUnit(i.name);return{name:u.name,qty:i.qty,unit:u.unit,price:i.price}})}}}catch(e){}
+ return parseReceipt(o.text)}
 function parseReceipt(text){
  const lines=toEn(text).replace(/٫/g,'.').split(/\n+/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean);
  let supplier='',total=0,date='';const items=[];
@@ -939,11 +1270,14 @@ function parseReceipt(text){
  for(const l of lines){
   const dm=l.match(/(\d{1,4})[\/\-.](\d{1,2})[\/\-.](\d{1,4})/);
   if(dm&&!date){let[a,b,c]=[dm[1],dm[2],dm[3]];if(a.length===4)date=`${a}-${pad(+b)}-${pad(+c)}`;else if(c.length===4)date=`${c}-${pad(+b)}-${pad(+a)}`;if(date&&!isD(date))date='';if(date)continue}
-  const nums=(l.replace(/(\d),(\d{3})(?!\d)/g,'$1$2').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
-  const words=l.replace(/\d+(?:[.,]\d+)?/g,' ').replace(/[|×x*=:\-_.,()]+/g,' ').replace(/\s+/g,' ').trim();
+  if(/(المجموع|الإجمالي|الاجمالي|اجمالي|الصافي|قيمة الفاتورة|total)/i.test(l)){const nn=(l.replace(/(\d),(\d{3})(?!\d)/g,'$1$2').match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n<1e7);if(nn.length)total=Math.max(total,...nn);continue}
+  if(/(الرقم|رقم|الزبون|العميل|هاتف|تلفون|موبايل|ملاحظات|التاريخ|تاريخ|السداد|طباعة|رصيد|توقيع|الكمية\s*:|قيمة|الخصم|الزيادة|المستلم|العنوان|tel|phone)/i.test(l))continue;
+  const lc=l.replace(/\d{1,2}:\d{2}(:\d{2})?/g,' ').replace(/\d{6,}/g,' ');
+  const nums=(lc.replace(/(\d),(\d{3})(?!\d)/g,'$1$2').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  const words=lc.replace(/\d+(?:[.,]\d+)?/g,' ').replace(/[|×x*=:\-_.,()]+/g,' ').replace(/\s+/g,' ').trim();
   if(/(المجموع|الإجمالي|الاجمالي|اجمالي|الصافي|total|الجملة)/i.test(l)){if(nums.length)total=Math.max(...nums);continue}
   if(/(هاتف|تلفون|رقم الفاتورة|فاتورة رقم|tel|phone|العنوان)/i.test(l))continue;
-  if(!nums.length){if(!supplier&&hasLetters(words)&&words.length>3)supplier=words;continue}
+  if(!nums.length){if(!supplier&&/(شركة|مؤسسة|محل|مصنع|معرض|مخازن|مكتب|مستودع)/.test(words))supplier=words;continue}
   if(!hasLetters(words))continue;
   let unit='';let name=words;for(const u of UNITS){const re=new RegExp('(^|\\s)'+u+'(\\s|$)');if(re.test(name)){unit=u;name=name.replace(re,' ').trim();break}}
   let qty=1,price=0;
@@ -1023,7 +1357,7 @@ async function readReceipt(jid,rid,forceLocal,quiet){
   const data=rawImg[rid]||await getImg(rc.img);let res;
   let useAI=!forceLocal&&D.settings.aiKey&&navigator.onLine!==false;
   if(useAI){s.msg='Gemini يقرأ الفاتورة…';redraw();try{res=await aiRead(data)}catch(err){if(err.fallback){useAI=false;toast((err.message==='network'?'لا يوجد اتصال':err.message==='timeout'?'الإنترنت بطيء':err.message)+' — القراءة على الهاتف')}else throw err}}
-  if(!useAI){const text=await tesseract(data,m=>{s.msg=m;const b=document.querySelector('[data-act=readRc]');if(b)b.innerHTML='<span class="spin"></span> '+esc(m)});res=parseReceipt(text);res.text=text}
+  if(!useAI){const o=await tesseract(data,m=>{s.msg=m;const b=document.querySelector('[data-act=readRc]');if(b)b.innerHTML='<span class="spin"></span> '+esc(m)});res=readOffline(o);res.text=o.text}
   rc.text=res.text||rc.text;if(res.supplier)rc.supplier=res.supplier;if(res.date)rc.date=res.date;
   if(res.items.length)rc.items=res.items;
   const itemsSum=sum(rc.items,lineT);rc.cost=res.total&&Math.abs(res.total-itemsSum)>0.5?res.total:0;
@@ -1127,8 +1461,8 @@ function debtList(){
  const empty='<div class="card empty">لا توجد ديون'+(q?' مطابقة':' — كل الزبائن مسددون')+'</div>';
  if(layout()!=='cards'){el.innerHTML=list.length?`<div class="rows">${list.map(c=>`<button type="button" class="rw lp" data-act="openCust" data-v="${esc(c.k)}" data-lp="cust"><div class="ic">${ICU}</div><div class="tx"><b>${esc(c.name)}</b><small>${sub(c)}</small></div><div class="am red">${fm(c.rem)}<small style="display:block;color:var(--mut)">متبقي د.ل</small></div>${CHEV}</button>`).join('')}</div>`:empty;return}
  el.innerHTML=list.map(c=>`<div class="card jc lp" data-act="openCust" data-v="${esc(c.k)}" data-lp="cust" tabindex="0" role="button">
-  <div class="jt"><div class="ic">${ICU}</div><div class="tx"><b>${esc(c.name)}</b><small>${sub(c)}</small></div>${c.phone?`<span class="mut" dir="ltr" style="font-size:12.5px">${esc(c.phone)}</span>`:''}</div>
-  <div class="money"><div><small>إجمالي أعماله</small><b>${fm(c.total)}</b></div><div><small>المدفوع</small><b class="grn">${fm(c.paid)}</b></div><div><small>المتبقي</small><b class="red">${fm(c.rem)}</b></div></div>
+  <div class="jt"><div class="ic">${ICU}</div><div class="tx"><b>${esc(c.name)}</b><small>${sub(c)}</small>${c.phone?`<small dir="ltr" style="text-align:right">${esc(c.phone)}</small>`:''}</div></div>
+  <div class="money"><div><small>الإجمالي</small><b>${fm(c.total)}</b></div><div><small>المدفوع</small><b class="grn">${fm(c.paid)}</b></div><div><small>المتبقي</small><b class="red">${fm(c.rem)}</b></div></div>
   <div class="acts2"><button class="btn grn" data-act="custPay" data-v="${esc(c.k)}">+ تسديد دفعة</button>
   ${c.phone?`<a class="btn" target="_blank" rel="noopener" href="${waLink(c.phone,remindText(c))}">${icon.wa} تذكير</a>`:`<button class="btn" data-act="openCust" data-v="${esc(c.k)}">التفاصيل</button>`}</div></div>`).join('')||empty;
 }
@@ -1137,7 +1471,7 @@ function custView(k){
  const js=c.jobs.slice().sort((a,b)=>b.date.localeCompare(a.date));
  return{title:c.name,body:`
  <div class="card"><div class="jn" style="font-size:20px">${esc(c.name)}</div>${c.phone?`<div class="jm" dir="ltr" style="text-align:right">${esc(c.phone)}</div>`:''}
-  <div class="money"><div><small>إجمالي أعماله</small><b>${fm(c.total)}</b></div><div><small>المدفوع</small><b class="grn">${fm(c.paid)}</b></div><div><small>المتبقي</small><b class="${c.rem?'red':'grn'}">${fm(c.rem)}</b></div></div>
+  <div class="money"><div><small>الإجمالي</small><b>${fm(c.total)}</b></div><div><small>المدفوع</small><b class="grn">${fm(c.paid)}</b></div><div><small>المتبقي</small><b class="${c.rem?'red':'grn'}">${fm(c.rem)}</b></div></div>
   ${c.rem?`<p class="mut" style="margin:10px 0 0">${debtAge(c)}</p>`:''}
   <div class="acts2">${c.rem?`<button class="btn grn" data-act="custPay" data-v="${esc(k)}">+ تسديد دفعة</button>`:'<span class="btn" style="cursor:default;color:var(--grn)">✓ لا ديون</span>'}${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">اتصال</a>`:'<span></span>'}</div>
   ${c.rem&&c.phone?`<a class="btn sm full" style="margin-top:10px" target="_blank" rel="noopener" href="${waLink(c.phone,remindText(c))}">${icon.wa} تذكير بكل الديون في رسالة واحدة</a>`:''}
@@ -1174,7 +1508,7 @@ function vExp(){
  const sup=[...suppliers().values()].filter(s=>Math.abs(s.bal)>0.0005).sort((a,b)=>b.bal-a.bal),supT=sum(sup.filter(s=>s.bal>0),s=>s.bal);
  const cats=[...new Set([...D.settings.cats,...D.expenses.filter(e=>e.cat!==DRAW).map(e=>e.cat)])];
  $('#view').innerHTML=`${banners()}
- <button class="btn pri full" style="min-height:56px;font-size:17px;margin-bottom:12px" data-act="newExp">+ إضافة مصروف للورشة</button>
+ <button class="btn pri full" style="min-height:56px;font-size:17px;margin-bottom:12px" data-act="newExp">+ إضافة مصروف</button>
  <div class="card noprint"><div class="stnav" style="margin-top:0"><button class="btn" data-act="emStep" data-v="-1">السابق</button><input type="month" id="em" value="${st.em||today().slice(0,7)}" aria-label="الشهر"><button class="btn" data-act="emStep" data-v="1">التالي</button></div>
   <div id="esum"></div>
   <details style="margin-top:4px" ${st.eq||st.ec?'open':''}><summary class="mini">بحث وتصفية حسب النوع</summary>
@@ -1336,7 +1670,7 @@ function vStats(){
   <button type="button" class="kpi stc" data-act="filter" data-v="due"><small>أعمال جارية / متأخرة</small><b>${D.jobs.filter(open).length} / <span class="${D.jobs.filter(isLate).length?'red':''}">${D.jobs.filter(isLate).length}</span></b></button>
  </div>
  <p class="note">اضغط على أي رقم لترى تفاصيله.${basis()==='del'?' الأعمال محسوبة حسب تاريخ التسليم (يُغيَّر من الإعدادات).':''}</p>
- <button class="btn full noprint" style="margin-bottom:14px" data-act="printStats">${icon.print} تقرير هذه الفترة (طباعة / PDF)</button>`;
+ <button class="btn full noprint" style="margin-bottom:14px" data-act="printStats">${icon.print} طباعة تقرير هذه الفترة</button>`;
 }
 /* list rows used by the drill-down pages */
 const drow=(act,attrs,ic,title,sub,amt,cls)=>`<button type="button" class="rw" data-act="${act}" ${attrs}><div class="ic">${ic}</div><div class="tx"><b>${title}</b><small>${sub}</small></div><div class="am ${cls||''}">${amt}</div>${CHEV}</button>`;
@@ -1438,9 +1772,9 @@ function vMore(){
  ${S('bk',ICO.save,'النسخ الاحتياطي',D.lastBackup?'آخر نسخة '+ago(daysSince(D.lastBackup)):'لم تؤخذ نسخة بعد',`
    <p class="mut" style="margin:0">البيانات محفوظة على هذا الهاتف فقط. أرسل نسخة لنفسك على واتساب أو Google Drive مرة كل أسبوع على الأقل. النسخة تخص هذا النشاط وتشمل الصور.</p>
    <p class="mut">حماية التخزين من الحذف التلقائي: <b class="${persisted?'grn':'red'}">${persisted?'مفعّلة ✓':'غير مفعّلة'}</b>${persisted?'':' <button class="linkb" data-act="persist">تفعيل</button>'}</p>
-   <button class="btn pri full" data-act="share">${icon.share} إرسال نسخة احتياطية (واتساب / Drive)</button>
+   <button class="btn pri full" data-act="share">${icon.share} إرسال نسخة احتياطية</button>
    <div class="g2" style="margin-top:10px"><button class="btn nv" data-act="export">تنزيل ملف النسخة</button><button class="btn" data-act="import">استرجاع نسخة</button></div>
-   <button class="btn sm full" style="margin-top:8px" data-act="exportCopy">${icon.copy} نسخ البيانات كنص (بدون الصور)</button>
+   <button class="btn sm full" style="margin-top:8px" data-act="exportCopy">${icon.copy} نسخ البيانات كنص</button>
    <p class="note" style="margin:10px 0 0">في الآيفون: بيانات التطبيق المثبت على الشاشة الرئيسية منفصلة عن بيانات Safari.</p>`)}
  ${S('dt',icon.trash,'البيانات والحذف','مسح البيانات أو حذف النشاط',`
    ${D.sample?'<button class="btn red full" data-act="clearAll">مسح البيانات التجريبية والبدء من جديد</button>':'<button class="btn red full" data-act="clearAll">مسح كل بيانات هذا النشاط</button>'}
@@ -1669,6 +2003,9 @@ function bizDialog(){
   META.biz.push({id,name:n,sub,theme:'violet',created:Date.now()});
   dbPut('kv','biz:'+id,d).then(()=>metaSave()).then(()=>openBiz(id));toast('تمت إضافة النشاط')});
 }
+function bootMsg(m){if(curId||!$('#picker').hidden)return;$('#view').innerHTML=`<div class="card" style="margin-top:30px;text-align:center"><p style="font-weight:600">${esc(m)}</p><button class="btn pri full" onclick="location.reload()">إعادة المحاولة</button></div>`}
+const bootT=setTimeout(()=>bootMsg('التطبيق يأخذ وقتاً أطول من المعتاد في الفتح.'),9000);
+window.addEventListener('error',()=>setTimeout(()=>bootMsg('حدث خطأ أثناء فتح التطبيق.'),300));
 (async()=>{
  idb=await openDB();
  try{if(navigator.storage&&navigator.storage.persist){persisted=await navigator.storage.persisted();if(!persisted)persisted=await navigator.storage.persist()}}catch(e){}
@@ -1685,6 +2022,7 @@ function bizDialog(){
  if(!META.theme){const lb=META.biz.find(b=>b.id===META.last)||META.biz[0];META.theme=thm(lb&&lb.theme).id;await metaSave()}
  applyMode(META.mode);applyTheme(META.theme);D=defaults();
  await gcImages();
+ clearTimeout(bootT);
  if(META.last&&META.biz.some(b=>b.id===META.last))openBiz(META.last);else if(META.biz.length===1)openBiz(META.biz[0].id);else showPicker(true);
 })();
 }
